@@ -20,12 +20,12 @@ const {
 	lang = "zh-CN",
 } = Astro.props;
 const links = [
-	{ href: "/archive/", name: "文章", icon: "posts", x: -198, y: -122 },
-	{ href: "/categories/", name: "分类", icon: "categories", x: 198, y: -122 },
-	{ href: "/projects/", name: "项目", icon: "projects", x: 278, y: 32 },
-	{ href: "/friends/", name: "友链", icon: "friends", x: 174, y: 187 },
-	{ href: "/about/", name: "关于", icon: "about", x: -174, y: 187 },
-	{ href: "/search/", name: "搜索", icon: "search", x: -278, y: 32 },
+	{ href: "/archive/", name: "文章", icon: "posts", x: -214, y: -126 },
+	{ href: "/categories/", name: "分类", icon: "categories", x: 214, y: -126 },
+	{ href: "/projects/", name: "项目", icon: "projects", x: 296, y: 22 },
+	{ href: "/friends/", name: "友链", icon: "friends", x: 192, y: 198 },
+	{ href: "/about/", name: "关于", icon: "about", x: -192, y: 198 },
+	{ href: "/search/", name: "搜索", icon: "search", x: -296, y: 22 },
 ];
 ---
 
@@ -45,7 +45,7 @@ const links = [
 		</title>
 		<meta name="description" content={description} /><meta
 			name="theme-color"
-			content="#1c2131"
+			content="#111722"
 		/>
 		<link
 			rel="canonical"
@@ -107,6 +107,10 @@ const links = [
 					/></span
 				></a
 			>
+			<div class="lake-identity" aria-hidden={view !== "home" ? "true" : undefined}>
+				<span class="lake-brand">{profileConfig.name}</span>
+				{profileConfig.bio && <span class="lake-bio">{profileConfig.bio}</span>}
+			</div>
 			<nav class="lake-nav" aria-label="主导航">
 				<div class="nav-dock" aria-hidden="true"></div>{
 					links.map((link, i) => (

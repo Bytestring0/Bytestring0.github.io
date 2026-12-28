@@ -7,8 +7,8 @@ varying vec2 v_uv;
 uniform vec2 u_resolution,u_texel;
 uniform sampler2D u_state;
 uniform float u_time,u_dark,u_sim,u_open;
-uniform vec4 u_pulses[8];
-uniform vec4 u_trail[8];
+uniform vec4 u_pulses[16];
+uniform vec4 u_trail[28];
 uniform vec4 u_burst;
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
@@ -23,23 +23,41 @@ float stars(vec2 p,float scale,float threshold){
  return (point+glow)*visible*(.76+.19*sin(u_time*(.35+seed*.5)+seed*100.));
 }
 vec3 sky(vec2 p){
- float cloud=fbm(p*2.1+vec2(u_time*.003,-u_time*.0008));
- vec3 color=mix(vec3(.065,.078,.12),vec3(.145,.155,.22),cloud);
- float band=exp(-pow((p.x*.45+p.y-.15)*2.2,2.));
- color+=vec3(.035,.028,.05)*band*fbm(p*5.+vec2(u_time*.001,0.));
- color+=stars(p+vec2(u_time*.00065,u_time*.00012),47.,.975)*vec3(.76,.69,.85)*.8;
- color+=stars(p+2.1-vec2(u_time*.00024,u_time*.00008),91.,.952)*vec3(.52,.48,.68)*.42;
+ float cloud=fbm(p*2.0+vec2(u_time*.0025,-u_time*.0006));
+ vec3 color=mix(vec3(.052,.072,.108),vec3(.096,.126,.176),cloud);
+ float band=exp(-pow((p.x*.42+p.y-.14)*2.1,2.));
+ color+=vec3(.018,.028,.044)*band*fbm(p*4.5+vec2(u_time*.0009,0.));
+ color+=stars(p+vec2(u_time*.00055,u_time*.0001),49.,.978)*vec3(.82,.86,.94)*.78;
+ color+=stars(p+2.1-vec2(u_time*.0002,u_time*.00007),93.,.958)*vec3(.62,.74,.88)*.38;
  vec2 aspect=vec2(u_resolution.x/u_resolution.y,1.);
- for(int i=1;i<8;i++){
-  float age=u_time-u_trail[i-1].z;
-  if(age>=0.&&age<.55){
+ float trailCore=0.,trailHalo=0.,trailDust=0.;
+ for(int i=1;i<28;i++){
+  float ageA=u_time-u_trail[i-1].z,ageB=u_time-u_trail[i].z;
+  if(ageA>=0.&&ageA<.58&&ageB>=0.&&ageB<.58){
    vec2 a=(u_trail[i-1].xy-.5)*aspect,b=(u_trail[i].xy-.5)*aspect;
    vec2 delta=b-a;float length2=dot(delta,delta);
-   if(length2<.055){float along=clamp(dot(p-a,delta)/max(length2,.000001),0.,1.);vec2 offset=p-a-delta*along;float d=dot(offset,offset);
-    if(d<.0005){float fade=pow(1.-age/.55,2.);color+=vec3(.53,.55,.72)*(exp(-d/.000006)*.12+exp(-d/.00011)*.023)*fade;}
+   if(length2>1e-7&&length2<.09){
+    float along=clamp(dot(p-a,delta)/length2,0.,1.);
+    vec2 offset=p-a-delta*along;
+    float d2=dot(offset,offset);
+    if(d2<.0009){
+     float segAge=mix(ageA,ageB,along);
+     float life=pow(clamp(1.-segAge/.58,0.,1.),1.55);
+     float coreW=mix(.00000045,.0000024,life);
+     float haloW=mix(.000018,.000095,life);
+     float c=exp(-d2/coreW)*life;
+     float h=exp(-d2/haloW)*life;
+     trailCore=max(trailCore,c);
+     trailHalo=max(trailHalo,h);
+     float grain=pow(hash(floor(p*360.)+float(i)),14.);
+     trailDust=max(trailDust,h*grain*life);
+    }
    }
   }
  }
+ color+=mix(vec3(.48,.68,.92),vec3(.92,.96,1.),clamp(trailCore,0.,1.))*trailCore*.26;
+ color+=vec3(.42,.62,.86)*trailHalo*.055;
+ color+=vec3(.85,.92,1.)*trailDust*.35;
  float meteorTime=mod(u_time+8.,23.);
  if(meteorTime<1.7){float cycle=floor((u_time+8.)/23.);vec2 start=vec2(hash(vec2(cycle,17.))-.5,.22+hash(vec2(cycle,37.))*.2)*aspect;vec2 head=start+vec2(.22,-.095)*meteorTime;vec2 delta=p-head;vec2 direction=normalize(vec2(.22,-.095));float along=dot(delta,direction);float crossway=abs(dot(delta,vec2(-direction.y,direction.x)));float streak=exp(-crossway*crossway/.0000012)*smoothstep(-.11,0.,along)*step(along,0.);color+=vec3(.3,.25,.39)*streak*sin(meteorTime/1.7*3.14159)*.3;}
  float age=u_time-u_burst.z;
@@ -55,29 +73,29 @@ void main(){
  gradient+=vec2(.94,-.34)*cos(dot(p,vec2(.94,-.34))*47.-u_time*.91)*.015;
  gradient+=vec2(.3,.95)*cos(dot(p,vec2(.3,.95))*73.+u_time*1.1)*.007;
  if(u_sim>.5){gradient+=vec2(texture2D(u_state,v_uv-vec2(u_texel.x,0)).r-texture2D(u_state,v_uv+vec2(u_texel.x,0)).r,texture2D(u_state,v_uv-vec2(0,u_texel.y)).r-texture2D(u_state,v_uv+vec2(0,u_texel.y)).r )*.75;}
- for(int i=0;i<8;i++){
+ for(int i=0;i<16;i++){
   float age=u_time-u_pulses[i].z;
-  if(age>=0.&&age<3.8){vec2 offset=(v_uv-u_pulses[i].xy)*aspect;float r=length(offset);float e=r-age*.22;float envelope=exp(-e*e*320.)*exp(-age*1.35);float slope=(72.*cos(e*72.)-640.*e*sin(e*72.))*envelope*u_pulses[i].w*.0035;gradient+=offset/max(r,.0001)*slope;}
+  if(age>=0.&&age<3.4){vec2 offset=(v_uv-u_pulses[i].xy)*aspect;float r=length(offset);float e=r-age*.22;float envelope=exp(-e*e*340.)*exp(-age*1.45);float slope=(72.*cos(e*72.)-640.*e*sin(e*72.))*envelope*u_pulses[i].w*.0032;gradient+=offset/max(r,.0001)*slope;}
  }
  float burstAge=u_time-u_burst.z,burstLight=0.;
  if(burstAge>=0.&&burstAge<1.65){float t=clamp(burstAge/1.35,0.,1.);float progress=1.-pow(1.-t,3.);vec2 offset=(v_uv-u_burst.xy)*aspect;float r=length(offset);float e=r-progress*length(aspect)*1.1;float packet=exp(-e*e*900.);gradient+=offset/max(r,.0001)*sin(e*91.)*packet*.24*(1.-t);burstLight=packet*(1.-t)*.09;}
  vec3 normal=normalize(vec3(gradient,1.));vec3 view=normalize(vec3(.08,-.26,1.));vec3 light=normalize(vec3(-.22,.36,1.));
- vec2 refracted=p+normal.xy*.28;
- float bed=fbm(refracted*2.2+vec2(u_time*.007,-u_time*.003));
- float cloud=fbm(refracted*vec2(2.,3.4)+normal.xy*.7+vec2(u_time*.004,0.));
- float ribbons=pow(max(0.,1.-abs(cloud-.55)*4.),7.);
- float fresnel=.025+.975*pow(1.-max(0.,dot(normal,view)),5.);
- vec3 day=mix(vec3(.68,.81,.91),vec3(.84,.90,.96),bed);
+ vec2 refracted=p+normal.xy*.22;
+ float bed=fbm(refracted*1.85+vec2(u_time*.006,-u_time*.0025));
+ float cloud=fbm(refracted*vec2(1.8,2.9)+normal.xy*.55+vec2(u_time*.003,0.));
+ float ribbons=pow(max(0.,1.-abs(cloud-.54)*4.4),6.5);
+ float fresnel=.02+.98*pow(1.-max(0.,dot(normal,view)),5.2);
+ vec3 day=mix(vec3(.865,.915,.952),vec3(.942,.965,.982),bed);
  vec3 color=day;
- vec3 reflection=vec3(.99,.94,.86);
- color=mix(color,reflection,clamp(.1+ribbons*.18+fresnel*.65,0.,.9));
- float shine=pow(max(0.,dot(reflect(-light,normal),view)),92.);
- color+=vec3(.62,.69,.77)*shine*.20;
- float caustic=pow(max(0.,sin(refracted.x*41.+sin(refracted.y*17.)*.8+u_time*.21)+sin(refracted.y*34.-refracted.x*13.-u_time*.17)-1.18),3.);
- color+=vec3(.40,.46,.55)*caustic*.035*(1.-u_dark*.4);
- color+=burstLight*vec3(.72,.80,.95);
- color*=1.-smoothstep(.25,1.1,length(p/vec2(aspect.x,1.)))*.055;
- color*=1.-u_open*.025;color+=(hash(gl_FragCoord.xy)-.5)*.003;
+ vec3 reflection=vec3(.985,.978,.962);
+ color=mix(color,reflection,clamp(.08+ribbons*.12+fresnel*.48,0.,.78));
+ float shine=pow(max(0.,dot(reflect(-light,normal),view)),110.);
+ color+=vec3(.55,.70,.84)*shine*.16;
+ float caustic=pow(max(0.,sin(refracted.x*38.+sin(refracted.y*16.)*.75+u_time*.19)+sin(refracted.y*32.-refracted.x*12.-u_time*.15)-1.22),3.2);
+ color+=vec3(.42,.58,.72)*caustic*.028*(1.-u_dark*.4);
+ color+=burstLight*vec3(.72,.82,.94);
+ color*=1.-smoothstep(.3,1.15,length(p/vec2(aspect.x,1.)))*.038;
+ color*=1.-u_open*.018;color+=(hash(gl_FragCoord.xy)-.5)*.0025;
  gl_FragColor=vec4(mix(pow(max(color,vec3(0.)),vec3(.95)),nightSky,u_dark),1.);
 }`;
 const simulation = `
@@ -109,8 +127,8 @@ export class Water {
 	private texture: WebGLTexture;
 	private locations = new Map<string, WebGLUniformLocation | null>();
 	private queue: number[][] = [];
-	private pulses = new Float32Array(32);
-	private trailPoints = new Float32Array(32);
+	private pulses = new Float32Array(64);
+	private trailPoints = new Float32Array(112);
 	private pulseIndex = 0;
 	private burst = new Float32Array([0.5, 0.5, -100, 0]);
 	private time = 0;
@@ -160,10 +178,8 @@ export class Water {
 			new Uint8Array(4),
 		);
 		this.textureOptions();
-		for (let i = 0; i < 8; i++) {
-			this.pulses[i * 4 + 2] = -100;
-			this.trailPoints[i * 4 + 2] = -100;
-		}
+		for (let i = 0; i < 16; i++) this.pulses[i * 4 + 2] = -100;
+		for (let i = 0; i < 28; i++) this.trailPoints[i * 4 + 2] = -100;
 		if (modern && gl.getExtension("EXT_color_buffer_float")) {
 			try {
 				this.solver = this.program(vertex, simulation);
@@ -352,10 +368,10 @@ export class Water {
 		)
 			return;
 		const point = [x / innerWidth, 1 - y / innerHeight];
-		const offset = (this.pulseIndex++ % 8) * 4;
+		const offset = (this.pulseIndex++ % 16) * 4;
 		this.pulses.set([point[0], point[1], this.time, strength], offset);
-		this.queue.push([point[0], point[1], strength * 0.1, 0.012]);
-		if (this.queue.length > 8) this.queue.shift();
+		this.queue.push([point[0], point[1], strength * 0.1, 0.011]);
+		if (this.queue.length > 16) this.queue.shift();
 		this.activeUntil = this.time + 6;
 		this.dirty = true;
 		clock.wake();
@@ -371,7 +387,7 @@ export class Water {
 		this.trailPoints.copyWithin(0, 4);
 		this.trailPoints.set(
 			[x / innerWidth, 1 - y / innerHeight, this.time, 1],
-			28,
+			108,
 		);
 		this.dirty = true;
 		clock.wake();

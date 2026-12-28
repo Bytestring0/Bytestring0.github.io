@@ -79,8 +79,8 @@ function syncChrome() {
 		?.setAttribute(
 			"content",
 			document.documentElement.dataset.theme === "dark"
-				? "#1c2131"
-				: "#d9e8f5",
+				? "#111722"
+				: "#eef4f8",
 		);
 }
 
@@ -215,25 +215,53 @@ document.addEventListener(
 			reducedMotion.matches
 		)
 			return;
-		const now = performance.now();
+		const samples = event.getCoalescedEvents?.();
+		const points = samples && samples.length ? samples : [event];
 		if (document.documentElement.dataset.theme === "dark") {
-			if (now - lastTrail.time < 18) return;
-			lastTrail = { x: event.clientX, y: event.clientY, time: now };
-			water?.trail(event.clientX, event.clientY);
+			for (const sample of points) {
+				const now = sample.timeStamp || performance.now();
+				const dx = sample.clientX - lastTrail.x;
+				const dy = sample.clientY - lastTrail.y;
+				const dist = Math.hypot(dx, dy);
+				if (lastTrail.time > 0 && dist < 2.5 && now - lastTrail.time < 6)
+					continue;
+				if (
+					lastTrail.time > 0 &&
+					now - lastTrail.time < 90 &&
+					dist > 16 &&
+					dist < 420
+				) {
+					const steps = Math.min(4, Math.floor(dist / 12));
+					for (let s = 1; s < steps; s++) {
+						const t = s / steps;
+						water?.trail(
+							lastTrail.x + dx * t,
+							lastTrail.y + dy * t,
+						);
+					}
+				}
+				lastTrail = {
+					x: sample.clientX,
+					y: sample.clientY,
+					time: now,
+				};
+				water?.trail(sample.clientX, sample.clientY);
+			}
 			return;
 		}
 		if ((event.target as Element)?.closest("[data-no-pan],input,button"))
 			return;
-		if (
-			now - lastTrail.time < 70 ||
-			Math.hypot(
-				event.clientX - lastTrail.x,
-				event.clientY - lastTrail.y,
-			) < 22
-		)
-			return;
-		lastTrail = { x: event.clientX, y: event.clientY, time: now };
-		ripple(event.clientX, event.clientY, 0.055);
+		for (const sample of points) {
+			const now = sample.timeStamp || performance.now();
+			const dist = Math.hypot(
+				sample.clientX - lastTrail.x,
+				sample.clientY - lastTrail.y,
+			);
+			if (now - lastTrail.time < 16 || dist < 9) continue;
+			const speed = Math.min(1, dist / 48);
+			lastTrail = { x: sample.clientX, y: sample.clientY, time: now };
+			ripple(sample.clientX, sample.clientY, 0.028 + speed * 0.026);
+		}
 	},
 	{ passive: true },
 );

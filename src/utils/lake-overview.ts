@@ -10,10 +10,10 @@ export interface OverviewGroup {
 	items: OverviewItem[];
 }
 const regions = [
-	{ x: 80, y: 100, width: 1220, columns: 5, step: 220 },
-	{ x: 1880, y: 80, width: 1740, columns: 8, step: 200 },
-	{ x: 110, y: 1120, width: 1100, columns: 3, step: 270 },
-	{ x: 1900, y: 1620, width: 1420, columns: 4, step: 290 },
+	{ x: 80, y: 100, width: 1320, columns: 5, step: 245 },
+	{ x: 1840, y: 80, width: 1920, columns: 8, step: 226 },
+	{ x: 110, y: 1120, width: 1160, columns: 3, step: 300 },
+	{ x: 1860, y: 1620, width: 1560, columns: 4, step: 320 },
 ];
 function hash(value: string) {
 	let seed = 2166136261;
@@ -40,20 +40,20 @@ export function layoutOverview(groups: OverviewGroup[]) {
 			const slot = slots[i],
 				row = Math.floor(slot / columns),
 				col = slot % columns;
-			const labelWidth = index === 1 ? 132 : 180;
+			const labelWidth = index === 1 ? 168 : 210;
 			const offset =
 				(region.width - (columns - 1) * region.step - labelWidth) / 2 +
 				6;
 			const x =
 				offset +
 				col * region.step +
-				Math.sin(row * 1.71) * 6 +
-				(hash(`${item.name}:x`) - 0.5) * 22;
+				Math.sin(row * 1.71) * 14 +
+				(hash(`${item.name}:x`) - 0.5) * 38;
 			const y =
 				140 +
-				row * 140 +
-				Math.sin(col * 1.9) * 22 +
-				(hash(`${item.name}:y`) - 0.5) * 16;
+				row * 144 +
+				Math.sin(col * 1.9) * 28 +
+				(hash(`${item.name}:y`) - 0.5) * 28;
 			return { ...item, x, y, labelWidth, phase: hash(item.name) * 12 };
 		});
 

@@ -10,5 +10,6 @@
     "moonlight-background"
   ],
   "nativeMenus": false,
-  "baseFontSizeAction": false
+  "baseFontSizeAction": false,
+  "showRibbon": true
 }
