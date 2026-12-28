@@ -152,4 +152,12 @@ $$t_p = 0.69 \frac{R_{ref}}{S} (S C_{iref} + C_{ext}) = 0.69 R_{ref} C_{iref} \l
 
 ![[images/Pasted image 20261228224112.png]]
 
-定义$$f = \frac{C_{g,2}}{C_{g,1}} = \frac{C_{g,3}}{C_{g,2}} = \dots = \frac{C_L}{C_{g,N}} = \sqrt[N]{F}$$
+整条 $N$ 级反相器链的总传播延时为：
+
+$$t_p = \sum_{j=1}^{N} t_{p,j} = t_{p0} \sum_{j=1}^{N} \left(1 + \frac{C_{g,j+1}}{\gamma C_{g,j}}\right)$$
+
+
+
+令
+$$f = \frac{C_{g,2}}{C_{g,1}} = \frac{C_{g,3}}{C_{g,2}} = \dots = \frac{C_L}{C_{g,N}} = \sqrt[N]{F}$$
+每个反相器尺寸都相对于其前级反相器的尺寸放大相同的倍数f, 即每个反相器都具有相同的等效扇出
