@@ -173,7 +173,7 @@ export function initReading(signal: AbortSignal) {
 				run.type = "button";
 				run.dataset.readerRun = "";
 				run.textContent = "运行";
-				run.title = `在新的 Linux 终端中运行 ${file.name}，与其他标签共享临时文件`;
+				run.title = `在新终端运行 ${file.name}，可读写本浏览器保存的 Linux 文件`;
 				run.addEventListener(
 					"click",
 					(event) => {

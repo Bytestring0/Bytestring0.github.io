@@ -1,4 +1,9 @@
-import { createKernel, type FsTree, type KernelHandle } from "unkernel/web";
+import {
+	createKernel,
+	resetDataDisk,
+	type FsTree,
+	type KernelHandle,
+} from "unkernel/web";
 import rgUrl from "../../assets/linux/rg-aarch64.gz?url";
 import shellUrl from "../../assets/linux/shell-aarch64.tgz?url";
 import toolsUrl from "../../assets/linux/tools-aarch64.tgz?url";
@@ -19,15 +24,87 @@ const examples = import.meta.glob<string>("../../assets/linux/examples/*", {
 	import: "default",
 });
 
-export async function boot(signal: AbortSignal) {
-	// Rootfs and scratch files live in guest RAM. Pages are allocated on first use.
-	const vm = await createKernel({ worker: true, memoryMiB: 1024, signal });
-	if (signal.aborted) {
-		await vm.stop();
-		throw signal.reason;
+const disk = { name: "mizuki-linux", version: "v1", backend: "idb" } as const;
+class StorageError extends Error {
+	name = "StorageError";
+}
+
+// The guest owns a whole ext4 filesystem. Two workers must never write it at once.
+async function lockDisk(signal: AbortSignal) {
+	if (!navigator.locks || !globalThis.indexedDB)
+		throw new StorageError(
+			"无法使用浏览器存储，请通过 HTTPS 打开并允许网站存储。",
+		);
+	const held = Promise.withResolvers<void>();
+	const acquired = Promise.withResolvers<void>();
+	void navigator.locks
+		.request(
+			disk.name,
+			{
+				signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+			},
+			() => {
+				acquired.resolve();
+				return held.promise;
+			},
+		)
+		.catch(() =>
+			acquired.reject(
+				new StorageError(
+					"数据盘正被占用，请关闭其他网页中的 Linux 终端后重试。",
+				),
+			),
+		);
+	await acquired.promise;
+	return held.resolve;
+}
+
+export async function boot(signal: AbortSignal, warn: (text: string) => void) {
+	const unlock = await lockDisk(signal);
+	try {
+		const vm = await createKernel({
+			worker: true,
+			memoryMiB: 1024,
+			signal,
+			disks: [{ kind: "data", template: "bundled", ...disk }],
+			onDiskError: () =>
+				warn("Linux 文件保存失败，请检查浏览器存储空间。"),
+		});
+		if (!vm.disks[0]?.persistent || signal.aborted) {
+			await vm.stop();
+			throw new StorageError(
+				"浏览器数据盘不可用，请检查网站存储权限和剩余空间。",
+			);
+		}
+		let clearing = false,
+			exited = false;
+		void vm.exited.then(() => {
+			exited = true;
+			if (!clearing) unlock();
+		});
+		async function shutdown() {
+			if (clearing || exited) return;
+			const saved = await vm.sync({ timeout: 3000 }).catch(() => false);
+			if (!saved)
+				warn("未能确认 Linux 数据已保存，请检查浏览器存储空间。");
+			await vm.stop();
+		}
+		signal.addEventListener("abort", shutdown, { once: true });
+		async function clear() {
+			// Keep the lock until the worker has drained its writes and the reset commits.
+			clearing = true;
+			try {
+				await vm.stop();
+				await resetDataDisk(disk);
+			} finally {
+				unlock();
+			}
+		}
+		return { vm, clear };
+	} catch (error) {
+		unlock();
+		throw error;
 	}
-	signal.addEventListener("abort", () => void vm.stop(), { once: true });
-	return vm;
 }
 
 interface Article {
@@ -78,7 +155,8 @@ async function mountBlog(
 				"open 文件路径                  在博客中打开文章",
 				"toc                           列出当前文章的章节",
 				"goto 3                        跳到目录中第 3 节",
-				"cd /workspace                  临时读写目录",
+				"cd /workspace                  浏览器保存的工作区",
+				"clear-cache                    确认后清空 Linux 数据盘并结束所有终端",
 				"blog / lab                    进入文章目录 / 工作区",
 				"Tab / Shift+Tab               补全、选择下一项 / 上一项",
 				"Ctrl+R / →                    搜索历史 / 接受灰色建议",
@@ -93,7 +171,7 @@ async function mountBlog(
 				"make synth    Yosys 综合，生成 netlist.v",
 				"make mos      SKY130 NMOS 直流扫描，生成 transfer.dat",
 				"busybox --list                 查看内置工具",
-				"最小化保留当前会话；关闭终端或刷新网页将清空本次修改。\n",
+				"/workspace 与 /root 保存在当前浏览器，关闭或刷新会结束进程。\n",
 			].join("\n"),
 		},
 		{ readOnly: true },
@@ -256,10 +334,13 @@ exec /usr/bin/${name} "$@"
 		const result = await vm.exec("sh", [
 			"-ec",
 			`
-			mkdir -p /workspace/examples /usr/local/bin /usr/share/git-core/templates
+			mkdir -p /usr/local/bin /usr/share/git-core/templates
 			mkdir -m 700 /tmp/gtk
 			cp /mnt/lab/zshrc /root/.zshrc
-			cp /mnt/lab/examples/* /workspace/examples/
+			if [ ! -e /data/.mizuki-ready ]; then
+				mkdir -p /workspace/examples
+				cp -n /mnt/lab/examples/* /workspace/examples/
+			fi
 			cp /mnt/lab/launchers/* /usr/local/bin/
 			chmod 755 /usr/local/bin/*
 			ln -sf /lib/ld-musl-aarch64.so.1 /usr/lib/libc.so
@@ -279,6 +360,16 @@ export async function prepare(
 	open: (url: string) => void,
 	display: () => Promise<void>,
 ) {
+	const mount = await vm.exec("sh", [
+		"-ec",
+		`
+		grep -q ' /data ext4 ' /proc/mounts
+		mkdir -p /data/workspace /data/home /workspace
+		mount -o bind /data/workspace /workspace
+	`,
+	]);
+	if (mount.exitCode !== 0)
+		throw new StorageError("无法挂载 Linux 工作区，已停止启动以保护文件。");
 	await setupLab(vm, signal, display);
 	const results = await Promise.allSettled([
 		mountBlog(vm, signal, open),
@@ -297,6 +388,28 @@ export async function prepare(
 		console.warn(result.reason);
 		return [errors[i]];
 	});
+	// Seed in a batch, then switch to synchronous writes before opening a shell.
+	// This also protects files if the browser kills the worker on reload.
+	const home = await vm.exec("sh", [
+		"-ec",
+		`
+		mkdir -p /opt
+		mv /root /opt/mizuki-home
+		mkdir /root
+		mount -o bind /data/home /root
+		chmod 700 /root
+		if [ ! -e /data/.mizuki-ready ]; then
+			cp -n /opt/mizuki-home/.zshrc /root/
+			if [ -d /opt/mizuki-home/.cache ]; then cp -rn /opt/mizuki-home/.cache /root/; fi
+			if [ ! -L /root/.oh-my-zsh ]; then ln -s /opt/mizuki-home/.oh-my-zsh /root/.oh-my-zsh; fi
+			sync
+			touch /data/.mizuki-ready
+		fi
+		mount -o remount,sync /data
+	`,
+	]);
+	if (home.exitCode !== 0)
+		throw new StorageError("无法挂载 Linux 主目录，请重试。");
 	return {
 		shell: results[1].status === "fulfilled" ? "/bin/zsh" : "/bin/sh",
 		warnings,

@@ -30,7 +30,7 @@ const tabs: Tab[] = [];
 let active: Tab | undefined;
 let controller: AbortController | undefined;
 let session: ReturnType<typeof start> | undefined;
-let sequence = 0;
+let clearing = false;
 const ctrl = panel.querySelector<HTMLButtonElement>('[data-send="Ctrl"]')!;
 const setCtrl = (on: boolean) => ctrl.setAttribute("aria-pressed", String(on));
 const desktop = panel.querySelector<HTMLElement>(".terminal-desktop")!;
@@ -78,7 +78,11 @@ function failure(error: unknown, signal: AbortSignal) {
 	if (signal.aborted) return;
 	console.warn("Linux 终端", error);
 	release();
-	status("Linux 启动失败，请检查网络或浏览器兼容性。", true);
+	const message =
+		error instanceof Error && error.name === "StorageError"
+			? error.message
+			: "Linux 启动失败，请检查网络或浏览器兼容性。";
+	status(message, true);
 }
 
 function reveal() {
@@ -104,7 +108,8 @@ async function start(signal: AbortSignal) {
 			import("./terminal-view"),
 		]);
 		signal.throwIfAborted();
-		const vm = await boot(signal);
+		status("正在连接浏览器数据盘…");
+		const { vm, clear } = await boot(signal, notify);
 		void vm.exited.then(() => {
 			if (signal.aborted) return;
 			release();
@@ -143,6 +148,35 @@ async function start(signal: AbortSignal) {
 		signal.throwIfAborted();
 
 		await registerReadingCommands(vm, signal);
+		await vm.addCommand("clear-cache", ({ args, isTTY }) => {
+			if (
+				args.length ||
+				!isTTY.stdout ||
+				panel.hidden ||
+				signal.aborted ||
+				clearing
+			)
+				return "请在可见终端中直接输入 clear-cache。\n";
+			if (
+				!window.confirm(
+					"永久清空本浏览器的 Linux 数据盘？所有终端将关闭，/workspace 和 /root 下的文件、配置和历史记录都会删除。此操作无法撤销。",
+				)
+			)
+				return "已取消，文件保留。\n";
+			clearing = true;
+			const reset = clear();
+			release();
+			status("正在清空 Linux 数据盘…");
+			void reset
+				.then(
+					() => status("Linux 数据盘已清空。", true),
+					() => status("清空失败，请重新打开终端检查文件。", true),
+				)
+				.finally(() => {
+					clearing = false;
+				});
+			return 0;
+		});
 		return { vm, config, connect };
 	} catch (error) {
 		failure(error, signal);
@@ -181,6 +215,7 @@ function closeTab(tab: Tab) {
 
 function newTab(run?: RunnableFile & { source: string }) {
 	reveal();
+	if (clearing) return;
 	if (!supported)
 		return status("当前浏览器不支持 WebAssembly JSPI，请使用新版浏览器。");
 	const button = template.content.firstElementChild!.cloneNode(
@@ -218,17 +253,22 @@ async function openShell(
 		signal.throwIfAborted();
 		let cwd = "/workspace";
 		if (run) {
-			cwd += "/run-" + ++sequence;
 			// Source travels over stdin, never through the interactive shell or a command argument.
 			const result = await vm.exec(
 				"sh",
-				["-ec", 'mkdir "$1" && cat > "$1/$2"', "run", cwd, run.name],
+				[
+					"-ec",
+					'dir=$(mktemp -d /workspace/run-XXXXXX); cat > "$dir/$1"; echo "$dir"',
+					"run",
+					run.name,
+				],
 				{
 					input: run.source + "\n",
 					signal,
 				},
 			);
 			if (result.exitCode !== 0) throw Error(result.stderr);
+			cwd = result.stdout.trim();
 		}
 		signal.throwIfAborted();
 		if (tab === active) status("正在打开终端…");

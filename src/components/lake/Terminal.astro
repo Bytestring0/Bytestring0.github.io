@@ -62,8 +62,8 @@ import "../../styles/terminal.css";
 		<button
 			type="button"
 			data-poweroff
-			title="关闭并清空临时会话"
-			aria-label="关闭并清空会话"><Icon name="close" size={16} /></button
+			title="关闭所有终端，保留已保存的文件"
+			aria-label="关闭所有终端"><Icon name="close" size={16} /></button
 		>
 	</header>
 	<div class="terminal-screens"></div>
@@ -91,7 +91,10 @@ import "../../styles/terminal.css";
 			<dt>行首 / 行尾</dt><dd>Ctrl A / E</dd>
 			<dt>调整字号 / 还原</dt><dd>Ctrl + − / 0</dd>
 		</dl>
-		<p>输入 help 查看工具与示例。刷新或关闭会清空临时文件。</p>
+		<p>
+			/workspace 和 /root 保存在本浏览器。输入 help 查看帮助，clear-cache
+			清空数据盘。
+		</p>
 		<a href="/linux-licenses.txt" target="_blank" rel="noopener">开源许可</a
 		>
 	</div>
