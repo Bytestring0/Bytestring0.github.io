@@ -52,6 +52,11 @@ body[data-view="home"] .lake-identity {
 body[data-space="overview"] .scene-overview {
   pointer-events: auto;
 }
+/* 签名在主内容以外，入场动画也可能仍在覆盖 opacity。 */
+body[data-space="overview"] .lake-identity,
+body[data-space="overview"] :is(.lake-avatar, .lake-nav, #lake-content)[inert] {
+  visibility: hidden;
+}
 body[data-transitioning="true"] .scene-overview {
   pointer-events: none;
 }

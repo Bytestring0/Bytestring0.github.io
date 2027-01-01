@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import avatar from "../assets/images/avatar.png";
 import Icon from "../components/lake/Icon.astro";
 import Overview from "../components/lake/Overview.astro";
+import Terminal from "../components/lake/Terminal.astro";
 import { profileConfig, siteConfig } from "../config";
 import "../styles/lake.css";
 import "../styles/overview.css";
@@ -90,14 +91,14 @@ const links = [
 				href="/archive/"
 				class="lake-avatar"
 				aria-label={`${profileConfig.name}，查看文章`}
-				><span class="avatar-halo"></span><span class="avatar-float"
+				><span class="avatar-float"
 					><Image
 						src={avatar}
 						width={128}
 						height={128}
 						alt={profileConfig.name}
 						loading="eager"
-					/><span class="avatar-glaze"></span></span
+					/></span
 				><span class="avatar-reflection" aria-hidden="true"
 					><Image
 						src={avatar}
@@ -119,7 +120,7 @@ const links = [
 							data-nav-view={
 								link.icon === "posts" ? "archive" : link.icon
 							}
-							style={`--orbit-x:${link.x}px;--orbit-y:${link.y}px;--dock-x:${(i - 2.5) * 81}px;--i:${i}`}
+							style={`--orbit-x:${link.x}px;--orbit-y:${link.y}px;--i:${i}`}
 						>
 							<span class="nav-surface">
 								<>
@@ -130,6 +131,20 @@ const links = [
 						</a>
 					))
 				}
+				<button
+					type="button"
+					data-terminal-toggle
+					style="--orbit-x:0px;--orbit-y:-165px;--i:6"
+					aria-label="Linux 终端"
+					title="Linux 终端 (Ctrl+`)"
+					aria-keyshortcuts="Control+`"
+					aria-controls="lake-terminal"
+					aria-expanded="false"
+				>
+					<span class="nav-surface">
+						<Icon name="terminal" /><span>终端</span>
+					</span>
+				</button>
 			</nav>
 			<div class="lake-utilities">
 				<button
@@ -150,6 +165,7 @@ const links = [
 				>
 			</div>
 		</div>
+		<Terminal />
 		<Overview />
 		<main id="lake-content" tabindex="-1" transition:animate="none">
 			<slot />

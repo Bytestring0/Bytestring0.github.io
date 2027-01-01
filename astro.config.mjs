@@ -1,12 +1,9 @@
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
-import svelte, { vitePreprocess } from "@astrojs/svelte";
-import tailwind from "@astrojs/tailwind";
 import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import { defineConfig } from "astro/config";
 import expressiveCode from "astro-expressive-code";
-import icon from "astro-icon";
 import { umami } from "oddmisc";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeComponents from "rehype-components";
@@ -18,7 +15,6 @@ import remarkSectionize from "remark-sectionize";
 import { siteConfig, permalinkConfig } from "./src/config.ts";
 import obsidianIntegration from "./scripts/obsidian/integration.mjs";
 import { remarkObsidian } from "./src/plugins/remark-obsidian.mjs";
-import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
@@ -26,14 +22,19 @@ import { rehypeMermaid } from "./src/plugins/rehype-mermaid.mjs";
 import { rehypeWrapTable } from "./src/plugins/rehype-wrap-table.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
-import { remarkContent } from "./src/plugins/remark-content.mjs";
 import { rehypeImageWidth } from "./src/plugins/rehype-image-width.mjs";
 import rehypeExternalLinks from "rehype-external-links";
 import { remarkFixGithubAdmonitions } from "./src/plugins/remark-fix-github-admonitions.js";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://bytestring.top",
+	site: siteConfig.siteURL,
+	// 兼容原先关闭的页面，保留其临时跳转，不再编译旧布局。
+	redirects: Object.fromEntries(
+		["albums", "albums/AcgExample", "anime", "devices", "diary", "skills"].map(
+			(path) => [`/${path}`, { status: 302, destination: "/404/" }],
+		),
+	),
 	base: "",
 	trailingSlash: "always",
 
@@ -43,11 +44,6 @@ export default defineConfig({
 	integrations: [
 		obsidianIntegration(),
 		umami({}),
-		tailwind({
-			nesting: true,
-		}),
-
-		icon(),
 		expressiveCode({
 			themes: ["github-light", "github-dark"],
 			useDarkModeMediaQuery: false,
@@ -58,7 +54,6 @@ export default defineConfig({
 				pluginCollapsibleSections(),
 				pluginLineNumbers(),
 				pluginLanguageBadge(),
-				pluginCustomCopyButton(),
 			],
 			defaultProps: {
 				wrap: true,
@@ -101,16 +96,12 @@ export default defineConfig({
 			},
 		}),
 		mdx(),
-		svelte({
-			preprocess: vitePreprocess(),
-		}),
 		sitemap(),
 	],
 	markdown: {
 		remarkPlugins: [
 			[remarkObsidian, { permalink: permalinkConfig }],
 			remarkMath,
-			remarkContent,
 			remarkFixGithubAdmonitions,
 			remarkDirective,
 			remarkSectionize,
@@ -155,7 +146,6 @@ export default defineConfig({
 						tagName: "span",
 						properties: {
 							className: ["anchor-icon"],
-							"data-pagefind-ignore": true,
 						},
 						children: [{ type: "text", value: "#" }],
 					},
@@ -165,7 +155,11 @@ export default defineConfig({
 		],
 	},
 	vite: {
-		optimizeDeps: { include: ["markmap-view"] },
+		// unkernel 通过 import.meta.url 寻找内核，开发时不能被预打包到 .vite。
+		optimizeDeps: {
+			include: ["markmap-view", "@xterm/xterm", "@xterm/addon-fit"],
+			exclude: ["unkernel"],
+		},
 		server: {
 			watch: {
 				ignored: [

@@ -124,6 +124,7 @@ export class Water {
 	private simHeight = 1;
 	private accumulator = 0;
 	private activeUntil = 0;
+	private paused = false;
 	private texture: WebGLTexture;
 	private locations = new Map<string, WebGLUniformLocation | null>();
 	private queue: number[][] = [];
@@ -164,6 +165,8 @@ export class Water {
 			new Float32Array([-1, -1, 3, -1, -1, 3]),
 			gl.STATIC_DRAW,
 		);
+		gl.enableVertexAttribArray(0);
+		gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 		this.texture = gl.createTexture()!;
 		gl.bindTexture(gl.TEXTURE_2D, this.texture);
 		gl.texImage2D(
@@ -190,6 +193,11 @@ export class Water {
 		this.targetDark =
 			document.documentElement.dataset.theme === "dark" ? 1 : 0;
 		this.dark = this.targetDark;
+		const terminal = document.querySelector<HTMLElement>("#lake-terminal");
+		terminal?.addEventListener("terminal-visibility", () => {
+			this.paused = !terminal.hidden;
+			if (!this.paused) this.updateView();
+		});
 		this.updateView();
 		this.open = this.targetOpen;
 		this.resize();
@@ -251,6 +259,8 @@ export class Water {
 			program = gl.createProgram()!;
 		gl.attachShader(program, vs);
 		gl.attachShader(program, fs);
+		// 两个着色器共享同一份全屏三角形，不必每帧查询并绑定。
+		gl.bindAttribLocation(program, 0, "a_position");
 		gl.linkProgram(program);
 		gl.deleteShader(vs);
 		gl.deleteShader(fs);
@@ -306,13 +316,6 @@ export class Water {
 		if (!this.locations.has(key))
 			this.locations.set(key, this.gl.getUniformLocation(program, name));
 		return this.locations.get(key)!;
-	}
-	private use(program: WebGLProgram) {
-		const gl = this.gl;
-		gl.useProgram(program);
-		const attribute = gl.getAttribLocation(program, "a_position");
-		gl.enableVertexAttribArray(attribute);
-		gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
 	}
 	private resize() {
 		const gl = this.gl,
@@ -410,10 +413,10 @@ export class Water {
 				Math.abs(this.open - this.targetOpen) >
 			0.001;
 		const animate =
+			!this.paused &&
 			!reduced &&
 			document.body.dataset.space !== "overview" &&
 			(document.body.dataset.view !== "reading" ||
-				document.body.dataset.space === "overview" ||
 				time - this.burst[2] < 1.8);
 		if (!animate && !this.dirty && !moving) return false;
 		const gl = this.gl;
@@ -437,7 +440,7 @@ export class Water {
 			let steps = 0;
 			while (this.accumulator >= 1 / 60 && steps++ < 3) {
 				this.accumulator -= 1 / 60;
-				this.use(this.solver);
+				gl.useProgram(this.solver);
 				gl.bindFramebuffer(gl.FRAMEBUFFER, this.back.framebuffer);
 				gl.viewport(0, 0, this.simWidth, this.simHeight);
 				gl.activeTexture(gl.TEXTURE0);
@@ -456,7 +459,7 @@ export class Water {
 				[this.front, this.back] = [this.back, this.front];
 			}
 		}
-		this.use(this.scene);
+		gl.useProgram(this.scene);
 		gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 		gl.viewport(0, 0, this.width, this.height);
 		gl.activeTexture(gl.TEXTURE0);

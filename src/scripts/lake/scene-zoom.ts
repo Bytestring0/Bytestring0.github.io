@@ -67,6 +67,7 @@ export class SceneZoom {
 	private floatClusters: FloatCluster[] = [];
 	private floatTime = 0;
 	private lastFloat = 0;
+	private floatApplied = false;
 	private mapMoving = false;
 	private removeFloat?: () => void;
 	draggedUntil = 0;
@@ -178,7 +179,7 @@ export class SceneZoom {
 		document.addEventListener(
 			"keydown",
 			(event) => {
-				if (!this.mode) return;
+				if (!this.mode || (event.target as Element)?.closest?.("#lake-terminal")) return;
 				if (event.key === "Escape") {
 					event.preventDefault();
 					event.stopImmediatePropagation();
@@ -430,7 +431,7 @@ export class SceneZoom {
 		const element = event.target as Element;
 		if (
 			element.closest(
-				"input,textarea,select,[data-filter-menu],.search-form,.article-prose",
+				"input,textarea,select,[data-filter-menu],.search-form,.article-prose,#lake-terminal",
 			)
 		)
 			return;
@@ -616,6 +617,7 @@ export class SceneZoom {
 		return true;
 	};
 	private drawFloat() {
+		this.floatApplied = true;
 		const time = this.floatTime;
 		for (const cluster of this.floatClusters) {
 			for (const node of cluster.nodes) {
@@ -644,6 +646,9 @@ export class SceneZoom {
 		}
 	}
 	private resetFloat() {
+		// 水面持续绘制时，不要逐帧重写隐藏总览的节点和 SVG。
+		if (!this.floatApplied) return;
+		this.floatApplied = false;
 		for (const cluster of this.floatClusters) {
 			for (const node of cluster.nodes) {
 				node.dx = 0;
@@ -691,7 +696,7 @@ export class SceneZoom {
 			retreat = 1 - p * 0.2;
 		/* Once the map is fully open its chrome is static; leave it untouched
 		   so panning and zooming only pay for the world transform. */
-		if (!this.mode || this.progress < 0.995) {
+		if (!this.mode || this.progress < 0.995 || this.root.inert) {
 			this.main.style.opacity = String(opacity);
 			this.main.style.transform = this.camera
 				? `translate3d(${(innerWidth * (1 - retreat)) / 2}px,${(innerHeight * (1 - retreat)) / 2}px,0) scale(${retreat})`

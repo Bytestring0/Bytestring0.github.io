@@ -112,9 +112,9 @@
 		const controls = document.createElement("div");
 		controls.className = "mermaid-zoom-controls";
 		controls.innerHTML = `
-			<button class="btn-regular rounded-lg h-10 w-10 active:scale-90" data-action="zoom-in" title="Zoom in">+</button>
-			<button class="btn-regular rounded-lg h-10 w-10 active:scale-90" data-action="zoom-out" title="Zoom out">−</button>
-			<button class="btn-regular rounded-lg h-10 w-10 active:scale-90" data-action="reset" title="Reset">⤾</button>
+			<button type="button" data-action="zoom-in" title="Zoom in">+</button>
+			<button type="button" data-action="zoom-out" title="Zoom out">−</button>
+			<button type="button" data-action="reset" title="Reset">⤾</button>
 		`;
 		element.appendChild(controls);
 

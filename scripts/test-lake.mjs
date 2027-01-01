@@ -77,7 +77,9 @@ test("the built landing page contains only functional navigation text", async ()
 	);
 	assert.equal(root.querySelectorAll("#lake-water").length, 1);
 	assert.ok(root.querySelector(".lake-avatar img"));
+	assert.equal(root.querySelector(".avatar-halo, .avatar-glaze"), null);
 	const nav = root.querySelector(".lake-nav");
+	assert.equal(nav.querySelector("button[data-terminal-toggle]")?.textContent.trim(), "终端");
 	assert.deepEqual(
 		nav.querySelectorAll("a").map((link) => link.textContent.trim()),
 		["文章", "分类", "项目", "友链", "关于", "搜索"],
@@ -99,6 +101,59 @@ test("the built landing page contains only functional navigation text", async ()
 		await assert.rejects(access(new URL(path, import.meta.url)));
 	}
 });
+test("only opted-in fences with supported files can start a Linux program", async () => {
+	const { runnableFile } = await import("../src/scripts/lake/runnable.ts");
+	const { pluginLanguageBadge } = await import("../src/plugins/expressive-code/language-badge.ts");
+	const { ExpressiveCodeBlock } = await import("@expressive-code/core");
+	function file(language, meta) {
+		const codeBlock = new ExpressiveCodeBlock({ language, meta, code: "example" });
+		const properties = {};
+		pluginLanguageBadge().hooks.postprocessRenderedBlock({
+			codeBlock, renderData: { blockAst: { properties } },
+		});
+		return runnableFile(properties["data-language"], properties["data-linux-run"]);
+	}
+	assert.equal(file("python", ""), undefined);
+	assert.equal(file("python", "run=false"), undefined);
+	assert.equal(file("html", "run"), undefined);
+	assert.equal(file("python", 'run file="../outside.py"'), undefined);
+	assert.equal(file("python", 'run file="wrong.c"'), undefined);
+	assert.equal(file("sh", 'run file="two words.sh"'), undefined);
+	assert.deepEqual(file("python", 'run file="例子.py"'), { name: "例子.py", command: "python3 例子.py" });
+	assert.equal(file("c", "run").command, "gcc -o main main.c && ./main");
+	assert.equal(file("verilog", "run").command, "iverilog -g2012 -o main.vvp main.v && vvp main.vvp");
+	assert.equal(file("spice", "run").command, "ngspice -b main.cir");
+});
+
+test("terminal only exposes public reading pages and keeps the kernel off the critical path", async () => {
+	const page = parse(await readFile(new URL("../dist/index.html", import.meta.url), "utf8"));
+	assert.ok(page.querySelector("[data-terminal-toggle]"));
+	assert.ok(page.querySelector("#lake-terminal[hidden]"));
+	for (const name of ["new-tab", "select-tab", "close-tab", "copy", "paste", "maximize", "keys", "minimize", "poweroff"])
+		assert.ok(page.querySelector(`#lake-terminal [data-${name}]`), name);
+	const { readdir } = await import("node:fs/promises");
+	const assets = await readdir(new URL("../dist/_astro/", import.meta.url));
+	for (const bundle of [
+		"shell-aarch64", "tools-aarch64", "rg-aarch64", "jetbrains-mono",
+		"runtime-aarch64", "python-aarch64", "gcc-aarch64", "binutils-aarch64",
+		"vim-aarch64", "iverilog-aarch64", "yosys-aarch64", "spice-aarch64", "gtk-aarch64",
+	]) {
+		assert.ok(assets.some((file) => file.startsWith(`${bundle}.`)), bundle);
+		assert.ok(!page.querySelector(`link[href*="${bundle}"]`), bundle);
+	}
+	assert.equal(page.querySelector('link[href*=".wasm"],script[src*="terminal-view"]'), null);
+	const index = JSON.parse(await readFile(new URL("../dist/api/terminal.json", import.meta.url), "utf8"));
+	assert.ok(index.length > 0);
+	for (const entry of index) {
+		assert.deepEqual(Object.keys(entry).sort(), ["category", "text", "title", "url"]);
+		assert.match(entry.url, /^\/(?!\/)/);
+		const html = await readFile(new URL(`../dist${decodeURIComponent(entry.url)}index.html`, import.meta.url), "utf8");
+		assert.match(html, /data-reading-flow/);
+		assert.doesNotMatch(html, /data-ciphertext=/);
+		assert.doesNotMatch(entry.text, /<div class="ec-line">/);
+	}
+});
+
 test("every article link on the timeline resolves to a generated reading page", async () => {
 	const root = parse(
 			await readFile(
@@ -122,7 +177,29 @@ test("every article link on the timeline resolves to a generated reading page", 
 		assert.ok(article.querySelector("[data-reading-flow]"), href);
 		assert.ok(article.querySelector(".reader-heading h1"), href);
 		assert.equal(article.querySelectorAll(".reader-panel").length, 1);
+		assert.equal(article.querySelector(".frame > .copy-btn"), null, href);
+		assert.equal(article.querySelector(".mermaid-diagram-container script"), null, href);
 	}
+});
+
+test("published images reserve space without changing author sizes or external URLs", async () => {
+	const { rehypeImageWidth } = await import("../src/plugins/rehype-image-width.mjs");
+	const { readdir } = await import("node:fs/promises");
+	const directory = new URL("../dist/_obsidian/", import.meta.url);
+	const name = (await readdir(directory)).find((file) => file.endsWith(".png"));
+	assert.ok(name);
+	const src = `/_obsidian/${name}`;
+	const images = [{ src }, { src }, { src, width: 120 }, { src: "https://example.org/a.png" }];
+	const tree = {
+		type: "root",
+		children: images.map((properties) => ({ type: "element", tagName: "img", properties, children: [] })),
+	};
+	await rehypeImageWidth()(tree);
+	assert.ok(images[0].width > 0 && images[0].height > 0);
+	assert.equal(images[0].loading, undefined);
+	assert.deepEqual(images[1], { ...images[0], loading: "lazy" });
+	assert.deepEqual(images[2], { src, width: 120, loading: "lazy" });
+	assert.deepEqual(images[3], { src: "https://example.org/a.png" });
 });
 
 test("overview preserves one named, linked node per item without overlapping labels", async () => {

@@ -1,0 +1,8 @@
+[*] GTKWave Analyzer save file
+[size] 800 420
+[pos] 0 0
+@28
+tb.clk
+tb.reset
+@22
+tb.count[3:0]

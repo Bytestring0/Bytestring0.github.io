@@ -7,9 +7,6 @@ import {
 } from "../../utils/lake-timeline";
 import Icon from "./Icon.astro";
 import FilterMenu from "./FilterMenu.astro";
-interface Props {
-	filters?: boolean;
-}
 const posts = (await getSortedPostsList()).sort(
 	(a, b) => +a.data.published - +b.data.published || a.id.localeCompare(b.id),
 );
@@ -136,7 +133,7 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
 			}
 		</div>
 	</div>
-	<p class="timeline-empty" hidden role="status">没有符合条件的文章</p>
+	<p class="timeline-empty" hidden={posts.length > 0} role="status">没有符合条件的文章</p>
 	<div class="canvas-controls" data-no-pan>
 		<button type="button" data-canvas-prev aria-label="向左浏览"
 			><Icon name="left" /></button

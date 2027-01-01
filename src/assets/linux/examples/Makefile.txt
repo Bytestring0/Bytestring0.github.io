@@ -1,0 +1,14 @@
+.PHONY: sim synth wave mos
+sim:
+	iverilog -g2012 -s tb -o sim counter.v tb.v
+	vvp sim
+
+wave: sim
+	gtkwave counter.vcd counter.gtkw &
+
+synth:
+	yosys -p 'read_verilog counter.v; synth -top counter; check -assert; write_verilog netlist.v'
+
+mos:
+	ngspice -b nmos.cir
+	python3 check.py

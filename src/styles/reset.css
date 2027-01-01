@@ -1,0 +1,66 @@
+/* 统一浏览器默认样式，保持表单、文章排版和内嵌图形的尺寸。 */
+*, ::before, ::after {
+  box-sizing: border-box;
+  border: 0 solid currentColor;
+}
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  tab-size: 4;
+}
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+blockquote, dl, dd, h5, h6, hr, figure, pre {
+  margin: 0;
+}
+b, strong { font-weight: bolder; }
+code, kbd, samp, pre {
+  font-family: "JetBrains Mono", "MapleMonoNormal-NF-CN-Regular", ui-monospace, SFMono-Regular, "Cascadia Code", "Sarasa Mono SC", "Noto Sans Mono CJK SC", Menlo, Consolas, monospace;
+  font-size: 1em;
+}
+small { font-size: 80%; }
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub { bottom: -0.25em; }
+sup { top: -0.5em; }
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+button, input, optgroup, select, textarea {
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+button, select { text-transform: none; }
+button, input:where([type="button"], [type="reset"], [type="submit"]) {
+  -webkit-appearance: button;
+  background: transparent;
+}
+[type="search"] {
+  -webkit-appearance: textfield;
+  outline-offset: -2px;
+}
+::-webkit-search-decoration { -webkit-appearance: none; }
+::placeholder { opacity: 1; color: #9ca3af; }
+ol, ul, menu { list-style: none; margin: 0; padding: 0; }
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+video { max-width: 100%; height: auto; }
+[role="button"] { cursor: pointer; }

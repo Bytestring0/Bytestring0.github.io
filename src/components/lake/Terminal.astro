@@ -1,0 +1,108 @@
+---
+import Icon from "./Icon.astro";
+import "@xterm/xterm/css/xterm.css";
+import "../../styles/terminal.css";
+---
+
+<section
+	id="lake-terminal"
+	aria-label="Linux 终端"
+	hidden
+	data-no-pan
+	transition:persist="linux-terminal"
+	transition:animate="none"
+>
+	<header>
+		<div class="terminal-tabs" role="group" aria-label="终端标签"></div>
+		<template data-tab-template>
+			<div class="terminal-tab">
+				<button type="button" data-select-tab>
+					<Icon name="terminal" size={17} />
+					<span data-directory></span>
+				</button>
+				<button
+					type="button"
+					data-close-tab
+					title="关闭此标签"
+					aria-label="关闭此标签"
+					><Icon name="close" size={13} /></button
+				>
+			</div>
+		</template>
+		<button
+			type="button"
+			data-new-tab
+			title="新建终端"
+			aria-label="新建终端"><Icon name="plus" size={18} /></button
+		>
+		<button
+			type="button"
+			data-keys
+			aria-label="终端菜单"
+			title="终端菜单"
+			aria-expanded="false"><Icon name="chevron" size={16} /></button
+		>
+		<button type="button" data-display hidden title="切换终端与波形窗口"
+			>GTKWave</button
+		>
+		<div class="terminal-spacer"></div>
+		<button
+			type="button"
+			data-minimize
+			title="最小化 (Ctrl+`)"
+			aria-label="最小化终端"><Icon name="minus" size={16} /></button
+		>
+		<button
+			type="button"
+			data-maximize
+			title="最大化 / 还原"
+			aria-label="最大化 / 还原"
+			aria-pressed="false"><Icon name="maximize" size={15} /></button
+		>
+		<button
+			type="button"
+			data-poweroff
+			title="关闭并清空临时会话"
+			aria-label="关闭并清空会话"><Icon name="close" size={16} /></button
+		>
+	</header>
+	<div class="terminal-screens"></div>
+	<div class="terminal-desktop" inert></div>
+	<div class="terminal-state">
+		<span role="status" aria-live="polite"></span>
+		<button type="button" data-retry hidden>重新启动</button>
+	</div>
+	<div class="terminal-keys" hidden>
+		<div class="terminal-actions">
+			<button type="button" data-copy
+				><Icon name="copy" size={16} />复制选区</button
+			>
+			<button type="button" data-paste
+				><Icon name="paste" size={17} />粘贴</button
+			>
+		</div>
+		<dl>
+			<dt>打开 / 最小化</dt><dd>Ctrl + `</dd>
+			<dt>复制 / 粘贴</dt><dd>Ctrl ⇧ C / V</dd>
+			<dt>补全 / 反向选择</dt><dd>Tab / ⇧ Tab</dd>
+			<dt>接受建议</dt><dd>→</dd>
+			<dt>搜索历史</dt><dd>Ctrl R</dd>
+			<dt>中断 / 清屏</dt><dd>Ctrl C / L</dd>
+			<dt>行首 / 行尾</dt><dd>Ctrl A / E</dd>
+			<dt>调整字号 / 还原</dt><dd>Ctrl + − / 0</dd>
+		</dl>
+		<p>输入 help 查看工具与示例。刷新或关闭会清空临时文件。</p>
+		<a href="/linux-licenses.txt" target="_blank" rel="noopener">开源许可</a
+		>
+	</div>
+	<output class="terminal-notice" hidden></output>
+	<div class="terminal-touch">
+		{
+			["Esc", "Tab", "Ctrl", "↑", "↓", "←", "→"].map((key) => (
+				<button type="button" data-send={key}>
+					{key}
+				</button>
+			))
+		}
+	</div>
+</section>

@@ -74,8 +74,7 @@ export class CanvasCamera {
 			this.targetScale = this.scale = this.width < 700 ? 0.72 : 0.9;
 			this.tx = this.width * 0.54 - ((last?.x || 0) + 141) * this.scale;
 			this.ty = this.height * 0.5;
-			if (last?.element.matches(".timeline-item"))
-				this.revealVertically(last.element);
+			if (last) this.revealVertically(last.element);
 		}
 		this.limit();
 		this.x = this.tx;
@@ -155,14 +154,11 @@ export class CanvasCamera {
 		this.worldWidth = Number(this.world.dataset.worldWidth) || 620;
 		this.cards = [
 			...this.world.querySelectorAll<HTMLElement>(
-				".timeline-item:not([hidden]),.collection-item",
+				".timeline-item:not([hidden])",
 			),
 		].map((element) => ({
 			element,
-			x:
-				Number(element.dataset.x) ||
-				parseFloat(element.style.getPropertyValue("--item-x")) ||
-				0,
+			x: parseFloat(element.style.getPropertyValue("--item-x")) || 0,
 			visible: element.style.visibility !== "hidden",
 		}));
 		this.months = [

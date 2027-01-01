@@ -1,15 +1,37 @@
 import { visit } from "unist-util-visit";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+async function reserveImageSpace(props) {
+	try {
+		const file = new URL(`../../public${props.src}`, import.meta.url);
+		const meta = await sharp(fileURLToPath(file)).metadata();
+		const { width, height } = meta.autoOrient ?? meta;
+		if (width && height) {
+			props.width = width;
+			props.height = height;
+		}
+	} catch {
+		// 浏览器可能支持构建环境无法识别的格式，保留原始图片地址。
+	}
+}
 
 export function rehypeImageWidth() {
 	const regex = / w-([0-9]+)%/;
 
-	return (tree) => {
+	return async (tree) => {
+		const pending = [];
+		let first = true;
 		visit(tree, "element", (node, index, parent) => {
-			if (
-				node.tagName === "img" &&
-				node.properties &&
-				node.properties.alt
-			) {
+			if (node.tagName !== "img") return;
+			const props = node.properties;
+			if (/^\/_obsidian\/[a-f0-9]{24}\.(png|jpe?g|webp|gif|avif)$/i.test(props?.src)) {
+				if (!first) props.loading ??= "lazy";
+				first = false;
+				if (!props.width && !props.height && !regex.test(props.alt || ""))
+					pending.push(reserveImageSpace(props));
+			}
+			if (props?.alt) {
 				const alt = node.properties.alt;
 				const match = alt.match(regex);
 
@@ -55,6 +77,7 @@ export function rehypeImageWidth() {
 				}
 			}
 		});
+		await Promise.all(pending);
 	};
 }
 

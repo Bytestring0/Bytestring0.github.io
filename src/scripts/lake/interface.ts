@@ -2,6 +2,7 @@ export function initPageControls(signal: AbortSignal) {
 	const menus = [
 		...document.querySelectorAll<HTMLDetailsElement>("[data-filter-menu]"),
 	];
+	if (!menus.length) return;
 	for (const menu of menus) {
 		const select = menu.querySelector<HTMLSelectElement>("select")!,
 			summary = menu.querySelector("summary")!;

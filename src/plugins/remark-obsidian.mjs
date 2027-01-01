@@ -8,8 +8,48 @@ const link = (url,label) => ({type:'link',url,children:[text(label)]});
 const fragmentId = value => value.startsWith('^') ? `obsidian-block-${value.slice(1)}` : slug(value);
 const noteFragment = fragment => fragment ? `#${fragmentId(fragment)}` : '';
 
+function hasDisplayRows(value) {
+  let depth = 0;
+  for (const [token] of value.matchAll(/\\(?:begin|end)\{[^}]+\}|\\\\(?=\s*\n)/g)) {
+    if (token.startsWith('\\begin')) depth++;
+    else if (token.startsWith('\\end')) depth--;
+    else if (depth === 0) return true;
+  }
+  return false;
+}
+
+// Obsidian allows the expression to start on the same line as the opening $$.
+// Only touch parsed math nodes. Code fences and literal dollar signs stay intact.
+export function normalizeDisplayMath(tree, source) {
+  walkTree(tree, node => {
+    if (!node.position || !['inlineMath', 'math'].includes(node.type)) return;
+    const {start, end} = node.position;
+    const raw = source.slice(start.offset, end.offset);
+    // KaTeX provides metrics for the two characters, but not the combined glyph.
+    if (node.value.includes('℃')) {
+      node.value = node.value.replaceAll('℃', '°C');
+      if (node.type === 'inlineMath') node.data.hChildren = [text(node.value)];
+    }
+    if (!raw.startsWith('$$')) return;
+    if (node.type === 'inlineMath' && raw.endsWith('$$')) {
+      node.data.hProperties.className = ['language-math', 'math-display'];
+    } else if (node.type === 'math' && node.meta) {
+      // remark-math treats the first line as metadata and unescapes backslashes.
+      const first = raw.split(/\r?\n/, 1)[0].replace(/^\$+/, '').trim();
+      node.value = first + '\n' + node.value;
+      node.meta = null;
+    }
+    // KaTeX ignores bare row breaks in display mode outside a math environment.
+    if (node.type === 'math' && hasDisplayRows(node.value)) {
+      node.value = '\\begin{gathered}\n' + node.value + '\n\\end{gathered}';
+    }
+    if (node.type === 'math') node.data.hChildren[0].children = [text(node.value)];
+  });
+}
+
 function section(note, fragment) {
   const tree = markdownParser.parse(note.body);
+  normalizeDisplayMath(tree, note.body);
   if (!fragment) return tree.children;
   if (fragment.startsWith('^')) {
     const id = fragment.slice(1);
@@ -31,6 +71,7 @@ function section(note, fragment) {
 
 export function remarkObsidian(options = {}) {
   return (tree,file) => {
+    normalizeDisplayMath(tree, String(file));
     const index = scanVault();
     index.notes.filter(n=>n.public).sort((a,b)=>new Date(a.data.published)-new Date(b.data.published)).forEach((n,i)=>n.numericId=i+1);
     const filename = String(file.path || file.history?.[0] || '').replace(/\\/g,'/');
@@ -134,7 +175,7 @@ export function remarkObsidian(options = {}) {
       node.data={hName:match[2] ? 'details' : 'aside',hProperties:{className:['obsidian-callout',`obsidian-callout-${match[1].toLowerCase()}`],...(match[2]==='+' ? {open:true} : {})}};
     });
     const backlinks=index.notes.filter(note=>note.public && note.file!==source && wikiTargets(note).some(ref=>resolveFile(index,ref.target,note.file)?.file === source));
-    if(backlinks.length) tree.children.push({type:'heading',depth:2,children:[text('引用这篇笔记')],data:{hProperties:{'data-pagefind-ignore':true}}},{type:'list',ordered:false,children:backlinks.map(note=>({type:'listItem',children:[{type:'paragraph',children:[link(postUrl(note,options.permalink),note.data.title)]}]}))});
+    if(backlinks.length) tree.children.push({type:'heading',depth:2,children:[text('引用这篇笔记')]},{type:'list',ordered:false,children:backlinks.map(note=>({type:'listItem',children:[{type:'paragraph',children:[link(postUrl(note,options.permalink),note.data.title)]}]}))});
     for(const warning of warnings) file.message(warning);
   };
 }

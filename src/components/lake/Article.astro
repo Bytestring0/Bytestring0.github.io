@@ -62,7 +62,7 @@ const date = entry.data.published.toISOString().slice(0, 10);
 					><time datetime={date}>{date}</time><span
 						>{entry.data.author || profileConfig.name}</span
 					>
-				</div><h1 data-pagefind-meta="title">{entry.data.title}</h1>{
+				</div><h1>{entry.data.title}</h1>{
 					!locked && entry.data.description && (
 						<p class="reader-description">
 							{entry.data.description}
@@ -74,7 +74,6 @@ const date = entry.data.published.toISOString().slice(0, 10);
 				<div
 					class="article-prose custom-md"
 					data-reading-flow
-					data-pagefind-body={!locked || undefined}
 				>
 					{
 						locked ? (

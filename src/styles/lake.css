@@ -1,3 +1,5 @@
+@import "./reset.css";
+
 @font-face {
   font-family: "MapleMonoNormal-NF-CN-Regular";
   src: url("/assets/font/MapleMonoNormal-Latin.woff2") format("woff2");
@@ -9,6 +11,15 @@
 @font-face {
   font-family: "MapleMonoNormal-NF-CN-Regular";
   src: url("/assets/font/MapleMonoNormal-NF-CN-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0300-10FFFF;
+}
+/* 优先使用同一字体的常用字子集，未收录的字符仍回退到完整版。 */
+@font-face {
+  font-family: "MapleMonoNormal-NF-CN-Regular";
+  src: url("/assets/font/MapleMonoNormal-Common.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -175,6 +186,9 @@ input:focus-visible,
 }
 .sr-only {
   position: absolute;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -291,7 +305,7 @@ input:focus-visible,
   pointer-events: none;
 }
 .lake-avatar,
-.lake-nav a,
+.lake-nav > :is(a, button),
 .lake-utilities {
   pointer-events: auto;
 }
@@ -315,11 +329,7 @@ input:focus-visible,
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  padding: 3px;
-  background: #a9c8df55;
-  box-shadow:
-    0 7px 25px #43294733,
-    0 0 0 1px #d8e6ef70;
+  box-shadow: 0 7px 25px #43294733;
   overflow: hidden;
 }
 .avatar-float img {
@@ -328,28 +338,6 @@ input:focus-visible,
   object-fit: cover;
   border-radius: 50%;
   display: block;
-}
-.avatar-glaze {
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  box-shadow: inset 0 1px 3px #eaf2f866;
-}
-.avatar-halo {
-  position: absolute;
-  inset: -16px;
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity 0.8s;
-}
-.avatar-halo:after {
-  content: "";
-  position: absolute;
-  inset: -13px;
-  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
-  border-radius: 50%;
-  transform: translate(4px, 3px);
 }
 .lake-identity {
   position: absolute;
@@ -417,13 +405,13 @@ body[data-view="home"] .lake-identity {
   inset: 0;
   pointer-events: none;
 }
-.lake-nav > a {
+.lake-nav > :is(a, button) {
   position: absolute;
   left: 50%;
   top: calc(100% - 58px - env(safe-area-inset-bottom));
-  width: 76px;
+  width: min(76px, 14vw);
   height: 44px;
-  transform: translate(calc(-50% + var(--dock-x)), -50%);
+  transform: translate(calc(-50% + (var(--i) - 3) * min(81px, 14vw)), -50%);
   transition:
     top 1.1s cubic-bezier(0.22, 1, 0.36, 1),
     transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
@@ -454,15 +442,15 @@ body[data-view="home"] .lake-identity {
   position: absolute;
   left: 50%;
   bottom: calc(27px + env(safe-area-inset-bottom));
-  width: 502px;
+  width: 582px;
   height: 62px;
   transform: translateX(-50%);
   background: none;
   pointer-events: none;
   transition: opacity 0.7s;
 }
-.lake-nav > a:hover .nav-surface,
-.lake-nav > a[aria-current] .nav-surface {
+.lake-nav > :is(a, button):hover .nav-surface,
+.lake-nav > :is(a, button)[aria-current] .nav-surface {
   color: var(--accent);
   background: transparent;
 }
@@ -503,11 +491,7 @@ body[data-view="home"] .lake-avatar {
   transform: translate(-50%, -50%);
 }
 body[data-view="home"] .avatar-float {
-  padding: 5px;
   animation: avatar-buoyancy 8s ease-in-out infinite;
-}
-body[data-view="home"] .avatar-halo {
-  opacity: 1;
 }
 body[data-view="home"] .avatar-reflection {
   opacity: 0.14;
@@ -516,12 +500,9 @@ body[data-view="home"] .avatar-reflection {
   opacity: 0;
 }
 [data-theme="dark"] .avatar-float {
-  background: rgba(140, 187, 224, 0.16);
-  box-shadow:
-    0 8px 32px rgba(4, 9, 18, 0.42),
-    0 0 0 1px rgba(168, 194, 222, 0.18);
+  box-shadow: 0 8px 32px rgba(4, 9, 18, 0.42);
 }
-body[data-view="home"] .lake-nav > a {
+body[data-view="home"] .lake-nav > :is(a, button) {
   top: 43%;
   width: 124px;
   height: 62px;
@@ -551,7 +532,7 @@ body[data-view="home"] [data-nav-view="archive"] .nav-surface {
   color: var(--accent);
   font-weight: 500;
 }
-body[data-view="home"] .lake-nav > a:is(:hover, :focus-visible) .nav-surface {
+body[data-view="home"] .lake-nav > :is(a, button):is(:hover, :focus-visible) .nav-surface {
   background: var(--soft);
   color: var(--reader-ink);
 }
@@ -651,8 +632,7 @@ body[data-view="home"] .nav-dock {
   --axis-ink: color-mix(in srgb, var(--accent) 33%, transparent);
   background: linear-gradient(90deg, transparent, var(--axis-ink) 72px, var(--axis-ink) calc(100% - 72px), transparent);
 }
-.timeline-item,
-.collection-item {
+.timeline-item {
   position: absolute;
   left: var(--item-x);
   top: var(--item-y);
@@ -1476,6 +1456,11 @@ body[data-view="reading"] #lake-content {
   padding-left: 1.6em;
   margin: 1.2em 0;
 }
+.article-prose ul { list-style: disc; }
+.article-prose ol { list-style: decimal; }
+.article-prose ul ul { list-style: circle; }
+.article-prose li.task-list-item { list-style: none; }
+.article-prose li > :is(ol, ul) { margin-block: 0.35em; }
 .article-prose li {
   padding-left: 0.2em;
   margin: 0.45em 0;
@@ -1637,6 +1622,14 @@ body[data-view="reading"] #lake-content {
   color: var(--muted) !important;
   background: none !important;
 }
+.article-prose .reader-code-tools button[data-reader-run]::before {
+  content: "";
+  display: inline-block;
+  margin-right: 5px;
+  border-block: 4px solid transparent;
+  border-left: 6px solid currentColor;
+}
+.article-prose .reader-code-tools button[data-reader-run],
 .article-prose .reader-code-tools button:hover,
 .article-prose .reader-code-tools button[aria-pressed="true"],
 .article-prose .reader-code-tools .success {
@@ -1672,12 +1665,23 @@ body[data-view="reading"] #lake-content {
   background: var(--soft);
 }
 .article-prose .katex-display {
+  display: block;
+  text-align: center;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 12px 0;
   margin: 1.4em 0;
 }
+.article-prose .katex-display > .katex {
+  display: block;
+  text-align: center;
+  font-size: 1.2em;
+  width: max-content;
+  min-width: 100%;
+}
 .article-prose .katex {
+  letter-spacing: normal;
+  overflow-wrap: normal;
   font-size: 1.04em;
 }
 .article-prose .obsidian-markmap {
@@ -1954,11 +1958,11 @@ body:not([data-view="home"]) .nav-surface {
   border: 0;
   border-radius: 12px;
 }
-body:not([data-view="home"]) .lake-nav > a:hover .nav-surface {
+body:not([data-view="home"]) .lake-nav > :is(a, button):hover .nav-surface {
   transform: translateY(-2px);
   background: var(--soft);
 }
-body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface {
+body:not([data-view="home"]) .lake-nav > :is(a, button)[aria-current] .nav-surface {
   color: var(--reader-accent);
   font-weight: 650;
 }
@@ -1983,7 +1987,7 @@ body:not([data-view="home"]) .nav-surface:after {
     opacity 0.35s,
     transform 0.35s;
 }
-body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface:after {
+body:not([data-view="home"]) .lake-nav > :is(a, button)[aria-current] .nav-surface:after {
   opacity: 0.9;
   transform: scale(1);
 }
@@ -2634,7 +2638,7 @@ body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface:after {
   .lake-bio {
     font-size: 12px;
   }
-  body[data-view="home"] .lake-nav > a {
+  body[data-view="home"] .lake-nav > :is(a, button) {
     top: 41%;
     width: 96px;
     height: 59px;
@@ -2652,11 +2656,11 @@ body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface:after {
     width: 18px;
     height: 18px;
   }
-  .lake-nav > a {
-    width: 55px;
+  .lake-nav > :is(a, button) {
+    width: min(55px,14vw);
     height: 45px;
     top: calc(100% - 45px - env(safe-area-inset-bottom));
-    transform: translate(calc(-50% + var(--dock-x) * 0.7), -50%);
+    transform: translate(calc(-50% + (var(--i) - 3) * min(56px, 14vw)), -50%);
   }
   .nav-surface {
     flex-direction: column;
@@ -2898,13 +2902,13 @@ body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface:after {
   }
 }
 @media (max-width: 370px) {
-  body[data-view="home"] .lake-nav > a {
+  body[data-view="home"] .lake-nav > :is(a, button) {
     width: 80px;
     transform: translate(calc(-50% + var(--orbit-x) * 0.41), calc(-50% + var(--orbit-y) * 0.75));
   }
-  .lake-nav > a {
-    transform: translate(calc(-50% + var(--dock-x) * 0.63), -50%);
-    width: 50px;
+  .lake-nav > :is(a, button) {
+    transform: translate(calc(-50% + (var(--i) - 3) * 14vw), -50%);
+    width: 14vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2989,13 +2993,13 @@ body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface:after {
   border-radius: 20px;
 }
 @media (min-width: 541px) and (max-width: 760px) {
-  body[data-view="home"] .lake-nav > a {
+  body[data-view="home"] .lake-nav > :is(a, button) {
     width: 110px;
     transform: translate(calc(-50% + var(--orbit-x) * 0.77), calc(-50% + var(--orbit-y) * 0.9));
   }
 }
 @media (max-height: 600px) and (min-width: 541px) {
-  body[data-view="home"] .lake-nav > a {
+  body[data-view="home"] .lake-nav > :is(a, button) {
     transform: translate(calc(-50% + var(--orbit-x) * 0.85), calc(-50% + var(--orbit-y) * 0.68));
   }
   body[data-view="home"] .lake-avatar {
@@ -3007,8 +3011,13 @@ body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface:after {
 .hidden {
   display: none !important;
 }
-.article-prose .expressive-code .frame > .copy-btn {
-  display: none !important;
+.mermaid-zoom-controls button {
+  border-radius: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.mermaid-zoom-controls button:active {
+  transform: scale(0.9);
 }
 .article-prose .bdm-title {
   display: block;
@@ -3043,6 +3052,8 @@ body:not([data-view="home"]) .lake-nav > a[aria-current] .nav-surface:after {
   margin: 1.5em 0;
 }
 .article-prose .table-wrapper table {
+  display: table;
+  width: 100%;
   margin: 0;
 }
 .article-prose .card-github {

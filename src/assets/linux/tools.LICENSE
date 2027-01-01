@@ -1,0 +1,408 @@
+Alpine Linux v3.22 / aarch64 (https://dl-cdn.alpinelinux.org/alpine/v3.22/)
+Sources and build recipes: https://gitlab.alpinelinux.org/alpine/aports
+
+
+main/aarch64/musl-1.2.5-r14.apk  MIT  https://musl.libc.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/99a107dd68221028f8fc4b3590f61ad045026cd7/main/musl
+
+main/aarch64/ncurses-terminfo-base-6.5_p20250503-r0.apk  X11  https://invisible-island.net/ncurses/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/3fefbe8dda8b3e85458edb190e2f3a69ad16035c/main/ncurses
+
+main/aarch64/libncursesw-6.5_p20250503-r0.apk  X11  https://invisible-island.net/ncurses/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/3fefbe8dda8b3e85458edb190e2f3a69ad16035c/main/ncurses
+
+main/aarch64/libcap2-2.78-r0.apk  BSD-3-Clause OR GPL-2.0-only  https://sites.google.com/site/fullycapable/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/f1c200cd047f2bbd6dfffc9ddb73d9e3a980cdea/main/libcap
+
+main/aarch64/zsh-5.9-r5.apk  MIT-Modern-Variant AND GPL-2.0-only  https://www.zsh.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/8cd10457339db83d978b3814b239119d64d53832/main/zsh
+
+main/aarch64/bash-5.2.37-r0.apk  GPL-3.0-or-later  https://www.gnu.org/software/bash/bash.html
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/dfdce3cefb431614e410ac9bc3665d33ea45020c/main/bash
+
+main/aarch64/readline-8.2.13-r1.apk  GPL-3.0-or-later  https://tiswww.cwru.edu/php/chet/readline/rltop.html
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/be0833caee3020f089f02c5d7223e971a9a11ffb/main/readline
+
+main/aarch64/nano-8.4-r0.apk  GPL-3.0-or-later  https://www.nano-editor.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/eadb70705bb9ed4a955c88a318bcf204efe43c71/main/nano
+
+main/aarch64/htop-3.4.1-r1.apk  GPL-2.0-or-later  https://htop.dev/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4630b863f64a9df494deff8136a571d388584df1/main/htop
+
+main/aarch64/less-679-r0.apk  GPL-3.0-or-later OR BSD-2-Clause  https://www.greenwoodsoftware.com/less/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/7a5f1241d7636ff96ede08e351b28d7258bea389/main/less
+
+main/aarch64/jq-1.8.2-r0.apk  MIT  https://jqlang.github.io/jq/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/cda909a29acb0a49ec6666ddb546b3e04b89effa/main/jq
+
+main/aarch64/oniguruma-6.9.10-r0.apk  BSD-2-Clause  https://github.com/kkos/oniguruma
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/31082e89063dfb6b02af0b38c46af803a118137a/main/oniguruma
+
+main/aarch64/make-4.4.1-r3.apk  GPL-3.0-or-later  https://www.gnu.org/software/make
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/be0833caee3020f089f02c5d7223e971a9a11ffb/main/make
+
+main/aarch64/git-2.49.1-r0.apk  GPL-2.0-only  https://www.git-scm.com/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/d896b70b77339c50bea678a19895df6331872d82/main/git
+
+main/aarch64/pcre2-10.46-r1.apk  BSD-3-Clause  https://pcre.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/f5ca111ded52f3c1f4298b09e118af54fba80aa1/main/pcre2
+
+main/aarch64/zlib-1.4-r0.apk  Zlib  https://zlib.net/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/a01d2885b6dc5443913a4a40f3689984ab66e7bb/main/zlib
+
+main/aarch64/tree-2.2.1-r0.apk  GPL-2.0-or-later  https://oldmanprogrammer.net/source.php?dir=projects/tree
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/f716d231228886a4bdd36b0a0e1c546f3708a56d/main/tree
+
+main/aarch64/tmux-3.5a-r1.apk  ISC  https://tmux.github.io
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/be0833caee3020f089f02c5d7223e971a9a11ffb/main/tmux
+
+main/aarch64/libevent-2.1.13-r0.apk  BSD-3-Clause  https://libevent.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/fccea2d679bf5d45f96866ad876431ce86e3456d/main/libevent
+
+main/aarch64/sqlite-3.49.2-r2.apk  blessing  https://www.sqlite.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/a0750ee6eaf38eba083ffc21867b1a4c487db663/main/sqlite
+
+community/aarch64/fzf-0.62.0-r6.apk  MIT  https://github.com/junegunn/fzf
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/1bc8dfc63cf800c7eb2516197fd0b13ff862a073/community/fzf
+
+main/aarch64/zsh-vcs-5.9-r5.apk  MIT-Modern-Variant AND GPL-2.0-only  https://www.zsh.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/8cd10457339db83d978b3814b239119d64d53832/main/zsh
+
+main/aarch64/git-zsh-completion-5.9-r5.apk  MIT-Modern-Variant AND GPL-2.0-only  https://www.zsh.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/8cd10457339db83d978b3814b239119d64d53832/main/zsh
+
+main/aarch64/ncurses-6.5_p20250503-r0.apk  X11  https://invisible-island.net/ncurses/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/3fefbe8dda8b3e85458edb190e2f3a69ad16035c/main/ncurses
+
+main/aarch64/lua5.4-5.4.7-r0.apk  MIT  https://www.lua.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/0b3df5ad9304b104a069304318efe438cdc21fb4/main/lua5.4
+
+main/aarch64/lua5.4-libs-5.4.7-r0.apk  MIT  https://www.lua.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/0b3df5ad9304b104a069304318efe438cdc21fb4/main/lua5.4
+
+community/aarch64/tcc-0.9.27_git20250106-r0.apk  LGPL-2.1-or-later  https://repo.or.cz/w/tinycc.git
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/0f89d47b17bbafb8f5f9060fb08d1b5d05b6a715/community/tcc
+
+community/aarch64/tcc-dev-0.9.27_git20250106-r0.apk  LGPL-2.1-or-later  https://repo.or.cz/w/tinycc.git
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/0f89d47b17bbafb8f5f9060fb08d1b5d05b6a715/community/tcc
+
+community/aarch64/tcc-libs-0.9.27_git20250106-r0.apk  LGPL-2.1-or-later  https://repo.or.cz/w/tinycc.git
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/0f89d47b17bbafb8f5f9060fb08d1b5d05b6a715/community/tcc
+
+community/aarch64/tcc-libs-static-0.9.27_git20250106-r0.apk  LGPL-2.1-or-later  https://repo.or.cz/w/tinycc.git
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/0f89d47b17bbafb8f5f9060fb08d1b5d05b6a715/community/tcc
+
+main/aarch64/musl-dev-1.2.5-r14.apk  MIT  https://musl.libc.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/99a107dd68221028f8fc4b3590f61ad045026cd7/main/musl
+
+https://github.com/ohmyzsh/ohmyzsh/tree/632ed7fc4db05c69070e0aae261a16c0401ce89a
+
+MIT License
+
+Copyright (c) 2009-2026 Robby Russell and contributors (https://github.com/ohmyzsh/ohmyzsh/contributors)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+https://github.com/zsh-users/zsh-autosuggestions/tree/e52ee8ca55bcc56a17c828767a3f98f22a68d4eb
+
+Copyright (c) 2013 Thiago de Arruda
+Copyright (c) 2016-2021 Eric Freese
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+
+https://github.com/zsh-users/zsh-syntax-highlighting/tree/db085e4661f6aafd24e5acb5b2e17e4dd5dddf3e
+
+Copyright (c) 2010-2020 zsh-syntax-highlighting contributors
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted
+provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this list of conditions
+   and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright notice, this list of
+   conditions and the following disclaimer in the documentation and/or other materials provided
+   with the distribution.
+ * Neither the name of the zsh-syntax-highlighting contributors nor the names of its contributors
+   may be used to endorse or promote products derived from this software without specific prior
+   written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Unless otherwise noted in the header of specific files, files in this
+distribution have the licence shown below.
+
+However, note that certain shell functions are licensed under versions
+of the GNU General Public Licence.  Anyone distributing the shell as a
+binary including those files needs to take account of this.  Search
+shell functions for "Copyright" for specific copyright information.
+None of the core functions are affected by this, so those files may
+simply be omitted.
+
+--
+
+The Z Shell is copyright (c) 1992-2017 Paul Falstad, Richard Coleman,
+Zoltán Hidvégi, Andrew Main, Peter Stephenson, Sven Wischnowsky, and
+others.  All rights reserved.  Individual authors, whether or not
+specifically named, retain copyright in all changes; in what follows, they
+are referred to as `the Zsh Development Group'.  This is for convenience
+only and this body has no legal status.  The Z shell is distributed under
+the following licence; any provisions made in individual files take
+precedence.
+
+Permission is hereby granted, without written agreement and without
+licence or royalty fees, to use, copy, modify, and distribute this
+software and to distribute modified versions of this software for any
+purpose, provided that the above copyright notice and the following
+two paragraphs appear in all copies of this software.
+
+In no event shall the Zsh Development Group be liable to any party for
+direct, indirect, special, incidental, or consequential damages arising out
+of the use of this software and its documentation, even if the Zsh
+Development Group have been advised of the possibility of such damage.
+
+The Zsh Development Group specifically disclaim any warranties, including,
+but not limited to, the implied warranties of merchantability and fitness
+for a particular purpose.  The software provided hereunder is on an "as is"
+basis, and the Zsh Development Group have no obligation to provide
+maintenance, support, updates, enhancements, or modifications.
+
+
+musl as a whole is licensed under the following standard MIT license:
+
+----------------------------------------------------------------------
+Copyright © 2005-2020 Rich Felker, et al.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+----------------------------------------------------------------------
+
+Authors/contributors include:
+
+A. Wilcox
+Ada Worcester
+Alex Dowad
+Alex Suykov
+Alexander Monakov
+Andre McCurdy
+Andrew Kelley
+Anthony G. Basile
+Aric Belsito
+Arvid Picciani
+Bartosz Brachaczek
+Benjamin Peterson
+Bobby Bingham
+Boris Brezillon
+Brent Cook
+Chris Spiegel
+Clément Vasseur
+Daniel Micay
+Daniel Sabogal
+Daurnimator
+David Carlier
+David Edelsohn
+Denys Vlasenko
+Dmitry Ivanov
+Dmitry V. Levin
+Drew DeVault
+Emil Renner Berthing
+Fangrui Song
+Felix Fietkau
+Felix Janda
+Gianluca Anzolin
+Hauke Mehrtens
+He X
+Hiltjo Posthuma
+Isaac Dunham
+Jaydeep Patil
+Jens Gustedt
+Jeremy Huntwork
+Jo-Philipp Wich
+Joakim Sindholt
+John Spencer
+Julien Ramseier
+Justin Cormack
+Kaarle Ritvanen
+Khem Raj
+Kylie McClain
+Leah Neukirchen
+Luca Barbato
+Luka Perkov
+M Farkas-Dyck (Strake)
+Mahesh Bodapati
+Markus Wichmann
+Masanori Ogino
+Michael Clark
+Michael Forney
+Mikhail Kremnyov
+Natanael Copa
+Nicholas J. Kain
+orc
+Pascal Cuoq
+Patrick Oppenlander
+Petr Hosek
+Petr Skocik
+Pierre Carrier
+Reini Urban
+Rich Felker
+Richard Pennington
+Ryan Fairfax
+Samuel Holland
+Segev Finer
+Shiz
+sin
+Solar Designer
+Stefan Kristiansson
+Stefan O'Rear
+Szabolcs Nagy
+Timo Teräs
+Trutz Behn
+Valentin Ochs
+Will Dietz
+William Haddon
+William Pitcock
+
+Portions of this software are derived from third-party works licensed
+under terms compatible with the above MIT license:
+
+The TRE regular expression implementation (src/regex/reg* and
+src/regex/tre*) is Copyright © 2001-2008 Ville Laurikari and licensed
+under a 2-clause BSD license (license text in the source files). The
+included version has been heavily modified by Rich Felker in 2012, in
+the interests of size, simplicity, and namespace cleanliness.
+
+Much of the math library code (src/math/* and src/complex/*) is
+Copyright © 1993,2004 Sun Microsystems or
+Copyright © 2003-2011 David Schultz or
+Copyright © 2003-2009 Steven G. Kargl or
+Copyright © 2003-2009 Bruce D. Evans or
+Copyright © 2008 Stephen L. Moshier or
+Copyright © 2017-2018 Arm Limited
+and labelled as such in comments in the individual source files. All
+have been licensed under extremely permissive terms.
+
+The ARM memcpy code (src/string/arm/memcpy.S) is Copyright © 2008
+The Android Open Source Project and is licensed under a two-clause BSD
+license. It was taken from Bionic libc, used on Android.
+
+The AArch64 memcpy and memset code (src/string/aarch64/*) are
+Copyright © 1999-2019, Arm Limited.
+
+The implementation of DES for crypt (src/crypt/crypt_des.c) is
+Copyright © 1994 David Burren. It is licensed under a BSD license.
+
+The implementation of blowfish crypt (src/crypt/crypt_blowfish.c) was
+originally written by Solar Designer and placed into the public
+domain. The code also comes with a fallback permissive license for use
+in jurisdictions that may not recognize the public domain.
+
+The smoothsort implementation (src/stdlib/qsort.c) is Copyright © 2011
+Valentin Ochs and is licensed under an MIT-style license.
+
+The x86_64 port was written by Nicholas J. Kain and is licensed under
+the standard MIT terms.
+
+The mips and microblaze ports were originally written by Richard
+Pennington for use in the ellcc project. The original code was adapted
+by Rich Felker for build system and code conventions during upstream
+integration. It is licensed under the standard MIT terms.
+
+The mips64 port was contributed by Imagination Technologies and is
+licensed under the standard MIT terms.
+
+The powerpc port was also originally written by Richard Pennington,
+and later supplemented and integrated by John Spencer. It is licensed
+under the standard MIT terms.
+
+All other files which have no copyright comments are original works
+produced specifically for use as part of this library, written either
+by Rich Felker, the main author of the library, or by one or more
+contibutors listed above. Details on authorship of individual files
+can be found in the git version control history of the project. The
+omission of copyright and license comments in each file is in the
+interest of source tree size.
+
+In addition, permission is hereby granted for all public header files
+(include/* and arch/*/bits/*) and crt files intended to be linked into
+applications (crt/*, ldso/dlstart.c, and arch/*/crt_arch.h) to omit
+the copyright notice and permission notice otherwise required by the
+license, and to use these files without any requirement of
+attribution. These files include substantial contributions from:
+
+Bobby Bingham
+John Spencer
+Nicholas J. Kain
+Rich Felker
+Richard Pennington
+Stefan Kristiansson
+Szabolcs Nagy
+
+all of whom have explicitly granted such permission.
+
+This file previously contained text expressing a belief that most of
+the files covered by the above exception were sufficiently trivial not
+to be subject to copyright, resulting in confusion over whether it
+negated the permissions granted in the license. In the spirit of
+permissive licensing, and of not having licensing issues being an
+obstacle to adoption, that text has been removed.

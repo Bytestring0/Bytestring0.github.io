@@ -24,5 +24,6 @@ Thumbs.db
 .env.local
 .env.*.local
 
-# Docs
+# Notes and local Obsidian files
+src/content/
 **/*.md

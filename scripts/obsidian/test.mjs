@@ -6,8 +6,19 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { scanVault,resolveFile,postUrl,isPublishable,markdownParser,wikiTargets,walkTree } from './vault.mjs';
 import { createPost } from '../new-post.js';
-import { remarkObsidian } from '../../src/plugins/remark-obsidian.mjs';
+import { normalizeDisplayMath, remarkObsidian } from '../../src/plugins/remark-obsidian.mjs';
 import { validatePublishedEmbeds } from './validate.mjs';
+test('display delimiters preserve inline math, code examples and the first multiline row',()=>{
+  const source = '$x$ 和 $$y$$ 与 `$$z$$`\n\n$$ a \\\\\n b\n$$';
+  const tree=markdownParser.parse(source);
+  normalizeDisplayMath(tree,source);
+  const [para,block]=tree.children;
+  assert.ok(para.children[0].data.hProperties.className.includes('math-inline'));
+  assert.ok(para.children[2].data.hProperties.className.includes('math-display'));
+  assert.equal(para.children[4].value,'$$z$$');
+  assert.equal(block.value,'\\begin{gathered}\na \\\\\n b\n\\end{gathered}');
+  assert.equal(block.data.hChildren[0].children[0].value,block.value);
+});
 test('new-post stays in posts, quotes YAML and defaults to unpublished',()=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'mizuki-notes-'));
   try {

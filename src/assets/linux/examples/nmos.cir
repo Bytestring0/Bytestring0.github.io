@@ -1,0 +1,19 @@
+SKY130 1.8 V NMOS transfer characteristic, TT, 27 C
+.option scale=1u
+.temp 27
+.include nfet.spice
+Vd drain 0 1.8
+Vg gate 0 0
+X1 drain gate 0 0 sky130_fd_pr__nfet_01v8 w=1.26 l=0.15
+.dc Vg 0 1.8 0.05
+.meas dc ioff find i(Vd) at=0
+.meas dc ion find i(Vd) at=1.8
+.control
+run
+let id = -i(Vd)
+set wr_singlescale
+set wr_vecnames
+wrdata transfer.dat id
+quit
+.endc
+.end

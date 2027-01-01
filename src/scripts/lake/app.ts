@@ -4,9 +4,9 @@ import {
 } from "astro:transitions/client";
 import { Water, type WaterTransition } from "./water";
 import { CanvasCamera } from "./camera";
-import { clock, reducedMotion } from "./clock";
+import { reducedMotion } from "./clock";
 import { buildTimeline } from "../../utils/lake-timeline";
-import { initReading } from "./content";
+import { codeText, initReading } from "./content";
 import { initBranches } from "./branches";
 import { SceneZoom } from "./scene-zoom";
 import { initPageControls, initSearch } from "./interface";
@@ -209,9 +209,9 @@ document.addEventListener(
 	(event) => {
 		if (
 			event.pointerType === "touch" ||
+			(event.target as Element)?.closest("[data-no-pan]") ||
 			document.body.dataset.space === "overview" ||
-			(document.body.dataset.view === "reading" &&
-				document.body.dataset.space !== "overview") ||
+			document.body.dataset.view === "reading" ||
 			reducedMotion.matches
 		)
 			return;
@@ -322,7 +322,7 @@ function initFilters(signal: AbortSignal) {
 			? "未分类"
 			: params.get("category") || "";
 	tag.value = params.get("tag") || "";
-	function filter(initial = false) {
+	function filter() {
 		const selected = elements.filter((element) => {
 			const visible =
 				(!category!.value ||
@@ -354,7 +354,7 @@ function initFilters(signal: AbortSignal) {
 		document.querySelector<HTMLElement>(".timeline-empty")!.hidden =
 			selected.length > 0;
 		camera?.refresh();
-		if (!initial || category!.value || tag!.value) camera?.focusLatest();
+		camera?.focusLatest();
 		const address = new URL(location.href);
 		for (const [key, value] of [
 			["category", category!.value],
@@ -366,7 +366,9 @@ function initFilters(signal: AbortSignal) {
 		address.searchParams.delete("uncategorized");
 		history.replaceState(history.state, "", address);
 	}
-	filter(true);
+	// 无筛选时沿用服务端坐标与相机位置，不重建月份和卡片。
+	if (params.has("category") || params.has("tag") || params.has("uncategorized"))
+		filter();
 	category.addEventListener("change", () => filter(), { signal });
 	tag.addEventListener("change", () => filter(), { signal });
 	month.addEventListener("change", () => camera?.focusMonth(month.value), {
@@ -378,54 +380,6 @@ function initFilters(signal: AbortSignal) {
 	}
 }
 
-function initHover(signal: AbortSignal) {
-	let hovered: HTMLElement | undefined, rect: DOMRect | undefined;
-	document.addEventListener(
-		"pointerover",
-		(event) => {
-			if (
-				reducedMotion.matches ||
-				event.pointerType === "touch" ||
-				!(event.target instanceof Element)
-			)
-				return;
-			const card = event.target.closest<HTMLElement>(".collection-card");
-			if (!card || card === hovered) return;
-			hovered = card;
-			rect = card.getBoundingClientRect();
-		},
-		{ signal },
-	);
-	document.addEventListener(
-		"pointermove",
-		(event) => {
-			if (!hovered || !rect || reducedMotion.matches) return;
-			const x = (event.clientX - rect.left) / rect.width,
-				y = (event.clientY - rect.top) / rect.height;
-			hovered.style.setProperty("--card-rx", `${(y - 0.5) * -4}deg`);
-			hovered.style.setProperty("--card-ry", `${(x - 0.5) * 5}deg`);
-			hovered.style.setProperty("--glare-x", `${x * 100}%`);
-			hovered.style.setProperty("--glare-y", `${y * 100}%`);
-		},
-		{ passive: true, signal },
-	);
-	document.addEventListener(
-		"pointerout",
-		(event) => {
-			if (!hovered) return;
-			if (
-				event.relatedTarget instanceof Node &&
-				hovered.contains(event.relatedTarget)
-			)
-				return;
-			hovered.style.setProperty("--card-rx", "0deg");
-			hovered.style.setProperty("--card-ry", "0deg");
-			hovered = undefined;
-			rect = undefined;
-		},
-		{ signal },
-	);
-}
 function arrival(signal: AbortSignal) {
 	if (reducedMotion.matches) return;
 	const main = document.querySelector<HTMLElement>("#lake-content");
@@ -471,9 +425,7 @@ function arrival(signal: AbortSignal) {
 		});
 	}
 	const cards = [
-		...document.querySelectorAll<HTMLElement>(
-			".timeline-item,.collection-item",
-		),
+		...document.querySelectorAll<HTMLElement>(".timeline-item"),
 	]
 		.filter((element) => element.style.visibility !== "hidden")
 		.slice(0, 16);
@@ -519,7 +471,6 @@ function initPage() {
 	initFilters(signal);
 	initPageControls(signal);
 	initSearch(signal);
-	initHover(signal);
 	initReading(signal);
 	arrival(signal);
 	document.addEventListener(
@@ -610,14 +561,7 @@ function initPage() {
 						.closest(".expressive-code,pre")
 						?.querySelector("code");
 					if (!code) return;
-					const lines = [...code.querySelectorAll(".ec-line .code")];
-					await navigator.clipboard.writeText(
-						lines.length
-							? lines
-									.map((line) => line.textContent || "")
-									.join("\n")
-							: code.textContent || "",
-					);
+					await navigator.clipboard.writeText(codeText(code));
 					copy!.classList.add("success");
 					copy!.textContent = "已复制";
 					copy!.setAttribute("aria-label", "已复制");
@@ -657,6 +601,8 @@ document.addEventListener("astro:before-swap", (event) => {
 	}
 	page?.abort();
 });
-document.addEventListener("astro:page-load", initPage);
+// 首屏无需等待图片 load。换页后再初始化，跳过同一页面的首次 page-load。
+document.addEventListener("astro:page-load", () => {
+	if (page?.signal.aborted) initPage();
+});
 initPage();
-clock.wake();

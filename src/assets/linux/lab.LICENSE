@@ -1,0 +1,339 @@
+Alpine Linux edge / aarch64 (musl-dev, gdk-pixbuf and libjpeg-turbo from v3.22). Package sources, patches and build recipes (aports):
+
+runtime: main/aarch64/gmp-6.3.0-r4.apk   LGPL-3.0-or-later OR GPL-2.0-or-later   https://gmplib.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/8bfc27fafbf6c27761b150c571c3075a5a3db0de/main/gmp
+
+runtime: main/aarch64/libbsd-0.12.2-r0.apk   BSD-3-Clause   https://libbsd.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/02365e78d654a7beb23fd35d7d69f4a649009ede/main/libbsd
+
+runtime: main/aarch64/libbz2-1.0.8-r6.apk   bzip2-1.0.6   https://sourceware.org/bzip2/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/33283848034c9885d984c8e8697c645c57324938/main/bzip2
+
+runtime: main/aarch64/libexpat-2.11.0-r0.apk   MIT   https://libexpat.github.io/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/17a850105cb64f89503b8f0735b3330a65830387/main/expat
+
+runtime: main/aarch64/libffi-3.8.3-r0.apk   MIT   https://sourceware.org/libffi/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/86f26638c2b56601a432a7e36a43f50d5e5a1afc/main/libffi
+
+runtime: main/aarch64/libgcc-16.2.0-r2.apk   GPL-2.0-or-later AND LGPL-2.1-or-later   https://gcc.gnu.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/7d42a70b0b61e50aa2e418aee9469b2c32bf177c/main/gcc
+
+runtime: main/aarch64/libgomp-16.2.0-r2.apk   GPL-2.0-or-later AND LGPL-2.1-or-later   https://gcc.gnu.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/7d42a70b0b61e50aa2e418aee9469b2c32bf177c/main/gcc
+
+runtime: main/aarch64/libintl-1.0-r1.apk   LGPL-2.1-or-later   https://www.gnu.org/software/gettext/gettext.html
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/62a943aefa7e21b63184df7d59df94b55936833f/main/gettext
+
+runtime: main/aarch64/libmd-1.3.0-r1.apk   BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND LicenseRef-Public-Domain   https://www.hadrons.org/software/libmd/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/9b11603581de8019ba5d7d4b2c81178b6022d14c/main/libmd
+
+runtime: main/aarch64/libstdc++-16.2.0-r2.apk   GPL-2.0-or-later AND LGPL-2.1-or-later   https://gcc.gnu.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/7d42a70b0b61e50aa2e418aee9469b2c32bf177c/main/gcc
+
+runtime: main/aarch64/libx11-1.8.14-r0.apk   X11   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/92eedfbbb3c66aec3abc0a795e7422412ec5043a/main/libx11
+
+runtime: main/aarch64/libxau-1.0.12-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c911b00ecb8f42c3281d4be61ce9acb4fe985a14/main/libxau
+
+runtime: main/aarch64/libxcb-1.17.0-r2.apk   MIT   https://xcb.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1/main/libxcb
+
+runtime: main/aarch64/libxdmcp-1.1.5-r1.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/614e9166706cec427fc3d907b8d981390a42e088/main/libxdmcp
+
+runtime: main/aarch64/libxext-1.3.7-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942/main/libxext
+
+runtime: main/aarch64/xz-libs-5.8.5-r0.apk   GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later   https://tukaani.org/xz/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/007fb123e41729b07f96878c580a7763cf45cb8d/main/xz
+
+runtime: main/aarch64/zstd-libs-1.6.0-r1.apk   BSD-3-Clause OR GPL-2.0-or-later   https://facebook.github.io/zstd/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/feb6f46f38c5a25cb9b9cebb594733e9edea6be1/main/zstd
+
+python: main/aarch64/libcrypto3-3.5.10-r0.apk   Apache-2.0   https://www.openssl.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/50ad5d792191f346db948d0ca6614c561e3d3b4b/main/openssl
+
+python: main/aarch64/libpanelw-6.6_p20261212-r0.apk   X11   https://invisible-island.net/ncurses/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4ecacd46220cb7054f4a8421c8e19208d7d65bdc/main/ncurses
+
+python: main/aarch64/libssl3-3.5.10-r0.apk   Apache-2.0   https://www.openssl.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/50ad5d792191f346db948d0ca6614c561e3d3b4b/main/openssl
+
+python: main/aarch64/mpdecimal-4.0.1-r1.apk   BSD-2-Clause   https://www.bytereef.org/mpdecimal/index.html
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/988556f45b8ce110c29a07b8763a5b3ae9f8620a/main/mpdecimal
+
+python: main/aarch64/python3-3.15.3-r0.apk   PSF-2.0   https://www.python.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4cb6784e179db684e8c0bb34cf8fff19de3dc905/main/python3
+
+python: main/aarch64/sqlite-libs-3.55.0-r1.apk   blessing   https://www.sqlite.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/e36b4644865da1757126fdcbaed294cf9bc1b747/main/sqlite
+
+iverilog: community/aarch64/iverilog-13.0-r0.apk   GPL-2.0-or-later   https://steveicarus.github.io/iverilog/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4dfb6e1d8fae57c19b07dea82ef8769904cdccc3/community/iverilog
+
+spice: main/aarch64/libice-1.1.2-r0.apk   X11   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/d4941e833167c30aa1172e6d8420d084698254ab/main/libice
+
+spice: main/aarch64/libsm-1.2.6-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4eaa957537767ad0344894ad0e609068b26bf85d/main/libsm
+
+spice: main/aarch64/libuuid-2.42.4-r6.apk   BSD-3-Clause   https://git.kernel.org/cgit/utils/util-linux/util-linux.git
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/386e11548a08aff8e6332a65a7c3ee1231b1a495/main/util-linux
+
+spice: main/aarch64/libxaw-1.0.16-r1.apk   MIT   https://www.x.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/614e9166706cec427fc3d907b8d981390a42e088/main/libxaw
+
+spice: main/aarch64/libxmu-1.3.1-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/6975763371783f76ea45b6a55d224ca72b73d090/main/libxmu
+
+spice: main/aarch64/libxpm-3.5.20-r0.apk   X11   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/72a2f924b8c8c94c90f854fe27fa7d862a078a22/main/libxpm
+
+spice: main/aarch64/libxt-1.3.1-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/60222ebeadec75e483e49194130c6963d0fcbf75/main/libxt
+
+spice: community/aarch64/ngspice-47-r0.apk   BSD-3-Clause   https://ngspice.sourceforge.net/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/e5e06ddad88a6332a73c15ba502b7bb4585d8b24/community/ngspice
+
+vim: community/aarch64/libluv-1.53.0.1-r0.apk   Apache-2.0   https://github.com/luvit/luv
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c3a6f117cc8e9bb8342e249b64131f738924e6a5/community/lua-luv
+
+vim: main/aarch64/libuv-1.52.1-r0.apk   MIT   https://libuv.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/8d19451845edceeab46dad1dbb903e55f5b918d5/main/libuv
+
+vim: main/aarch64/lua5.1-5.1.5-r13.apk   MIT   https://www.lua.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c8c44dfd4633720fc550d025faa794b74c768c27/main/lua5.1
+
+vim: main/aarch64/lua5.1-libs-5.1.5-r13.apk   MIT   https://www.lua.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c8c44dfd4633720fc550d025faa794b74c768c27/main/lua5.1
+
+vim: community/aarch64/lua5.1-lpeg-1.1.0-r1.apk   MIT   http://www.inf.puc-rio.br/~roberto/lpeg
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/9cc4a6adeb7ad74a2774f08350202e99b26e91bd/community/lua-lpeg
+
+vim: main/aarch64/luajit-2.1_p20251030-r0.apk   MIT   https://github.com/openresty/luajit2
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/3d4f2edabc7cca3a16b88a2d3795f584ae40aff5/main/luajit
+
+vim: community/aarch64/neovim-0.12.2-r1.apk   Apache-2.0 AND Vim   https://neovim.io/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/994f7d5d30d35b8a33f939e167c8e77051bb5532/community/neovim
+
+vim: community/aarch64/tree-sitter-0.27.1-r1.apk   MIT   https://tree-sitter.github.io/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c760c4c6dbf442fee0a8a44a7efce4272becb2b9/community/tree-sitter
+
+vim: community/aarch64/tree-sitter-c-0.24.2-r0.apk   MIT   https://github.com/tree-sitter/tree-sitter-c
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/de21ce3048cd3d553521939caa2fea83623d3546/community/tree-sitter-c
+
+vim: community/aarch64/tree-sitter-lua-0.5.0-r0.apk   MIT   https://github.com/tree-sitter-grammars/tree-sitter-lua
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c958697701b01f84b4b6be33ad2d6f23b3a396d5/community/tree-sitter-lua
+
+vim: community/aarch64/tree-sitter-markdown-0.5.4-r0.apk   MIT   https://github.com/tree-sitter-grammars/tree-sitter-markdown
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/0f67c1280ae33c0a617ed4f9eb3ed6ec675ae73a/community/tree-sitter-markdown
+
+vim: community/aarch64/tree-sitter-query-0.8.0-r0.apk   Apache-2.0   https://github.com/tree-sitter-grammars/tree-sitter-query/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/116c341ff444b77f1cdc474be6d628f65b23e309/community/tree-sitter-query
+
+vim: community/aarch64/tree-sitter-vim-0.8.1-r0.apk   MIT   https://github.com/tree-sitter-grammars/tree-sitter-vim/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/5166636dc233187ba7cc4cbf05fa7ebf53ad7730/community/tree-sitter-vim
+
+vim: community/aarch64/tree-sitter-vimdoc-4.3.0-r1.apk   Apache-2.0   https://github.com/neovim/tree-sitter-vimdoc/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/858107abafb378ef1b76624661d12fe395ca55bf/community/tree-sitter-vimdoc
+
+vim: community/aarch64/unibilium-2.1.4-r2.apk   LGPL-3.0-or-later   https://github.com/neovim/unibilium
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/e994404129ee797a245a389e0dadfac94c969843/community/unibilium
+
+vim: community/aarch64/utf8proc-2.12.0-r0.apk   MIT custom   https://github.com/JuliaStrings/utf8proc
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/af8e1ebcb1f813c0b0a0d7ae564346f449fa07b3/community/utf8proc
+
+gcc: main/aarch64/gcc-16.2.0-r2.apk   GPL-2.0-or-later AND LGPL-2.1-or-later   https://gcc.gnu.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/7d42a70b0b61e50aa2e418aee9469b2c32bf177c/main/gcc
+
+gcc: main/aarch64/isl25-0.25-r2.apk   MIT   http://isl.gforge.inria.fr/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/84a227baf001b6e0208e3352b294e4d7a40e93de/main/isl25
+
+gcc: main/aarch64/libatomic-16.2.0-r2.apk   GPL-2.0-or-later AND LGPL-2.1-or-later   https://gcc.gnu.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/7d42a70b0b61e50aa2e418aee9469b2c32bf177c/main/gcc
+
+gcc: main/aarch64/mpc1-1.3.1-r1.apk   LGPL-3.0-or-later   http://www.multiprecision.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/84a227baf001b6e0208e3352b294e4d7a40e93de/main/mpc1
+
+gcc: main/aarch64/mpfr4-4.2.2-r0.apk   LGPL-3.0-or-later   https://www.mpfr.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/5ffc883d3afe2e0c4397fe046b4ca520f31681b9/main/mpfr4
+
+yosys: testing/aarch64/abc-0_git20260802-r0.apk   MIT   https://github.com/berkeley-abc/abc
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/21146418735a748f89a9ad38aba00bdf52b5a4d7/testing/abc
+
+yosys: main/aarch64/tcl-8.6.18-r0.apk   TCL   https://www.tcl-lang.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/f6252d3c8fe5d959ad75a5d16fe8ac662037c30b/main/tcl
+
+yosys: main/aarch64/tzdata-2026f-r0.apk   Public-Domain   https://www.iana.org/time-zones
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/99b2eee03e7395355bbab078555618a88b3c47b9/main/tzdata
+
+yosys: testing/aarch64/yosys-0.68-r1.apk   ISC   https://yosyshq.net
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/b7aaf7dd9b93e73cf6b1c23c9b6ffb781877f35a/testing/yosys
+
+gtk: main/aarch64/at-spi2-core-libs-2.62.2-r1.apk   LGPL-2.1-or-later   https://www.freedesktop.org/wiki/Accessibility/AT-SPI2/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf324b97b3fd395e11a3c38c701167ff8515b48b/main/at-spi2-core
+
+gtk: main/aarch64/avahi-libs-0.9_rc5-r2.apk   LGPL-2.1-or-later   https://www.avahi.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c988bb7e0dcb5999a6962d2a82ca92e176b96278/main/avahi
+
+gtk: main/aarch64/brotli-libs-1.2.1-r1.apk   MIT   https://github.com/google/brotli
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf324b97b3fd395e11a3c38c701167ff8515b48b/main/brotli
+
+gtk: main/aarch64/cairo-1.18.4-r1.apk   LGPL-2.1-or-later OR MPL-1.1   https://cairographics.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/e54632f6ef658146c2393a8cbd0368a3707d4991/main/cairo
+
+gtk: main/aarch64/cairo-gobject-1.18.4-r1.apk   LGPL-2.1-or-later OR MPL-1.1   https://cairographics.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/e54632f6ef658146c2393a8cbd0368a3707d4991/main/cairo
+
+gtk: main/aarch64/cups-libs-2.4.21-r0.apk   Apache-2.0   https://github.com/OpenPrinting/cups/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/f33a04b6a769ca87c126f92aa68f21f65c394cbe/main/cups
+
+gtk: main/aarch64/dbus-libs-1.16.6-r1.apk   AFL-2.1 OR GPL-2.0-or-later   https://www.freedesktop.org/Software/dbus
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/9b040c367e95b39f9848f5be1d52b6ee2acf4344/main/dbus
+
+gtk: main/aarch64/font-dejavu-2.37-r6.apk   Bitstream-Vera   https://dejavu-fonts.github.io/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/59420f440b2e664f7be1a6e135a3175aab56cd51/main/font-dejavu
+
+gtk: main/aarch64/fontconfig-2.18.4-r0.apk   MIT   https://www.freedesktop.org/wiki/Software/fontconfig
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/44b9d3248e6c0afca9fdf2457b272774e970fb4f/main/fontconfig
+
+gtk: main/aarch64/freetype-2.14.3-r0.apk   FTL OR GPL-2.0-or-later   https://www.freetype.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/ad16b0afc1a315c4095a75ff72ebbe3cfa29b671/main/freetype
+
+gtk: main/aarch64/fribidi-1.0.18-r1.apk   LGPL-2.1-or-later   https://github.com/fribidi/fribidi
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/75c62e8e6405b6664f220b895cedd6372f69f022/main/fribidi
+
+gtk: main/aarch64/gdk-pixbuf-2.42.12-r1.apk   LGPL-2.1-or-later   https://wiki.gnome.org/Projects/GdkPixbuf
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/398a5aee3025ec8a4d0d761e448dc86ac777fa09/main/gdk-pixbuf
+
+gtk: main/aarch64/glib-2.90.2-r0.apk   LGPL-2.1-or-later   https://developer.gnome.org/glib/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/fa4232ca1f91623a9a0ddc8c22818f2b38c5895d/main/glib
+
+gtk: main/aarch64/gnutls-3.8.14-r0.apk   LGPL-2.1-or-later   https://www.gnutls.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/a155eabe6565129438d11a5cc994177350f6e538/main/gnutls
+
+gtk: main/aarch64/gobject-introspection-1.86.0-r3.apk   LGPL-2.0-or-later AND GPL-2.0-or-later AND MIT   https://gi.readthedocs.io
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf324b97b3fd395e11a3c38c701167ff8515b48b/main/gobject-introspection
+
+gtk: main/aarch64/graphite2-1.3.15-r0.apk   LGPL-2.1-or-later OR MPL-1.1   https://graphite.sil.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/13d7ebc2bf207f3915898a3c1e70cc716f491bd3/main/graphite2
+
+gtk: community/aarch64/gtk+3.0-3.24.52-r0.apk   LGPL-2.1-or-later   https://www.gtk.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/81ac3343fbf0ae01ce4105c13ae592294cad8843/community/gtk+3.0
+
+gtk: testing/aarch64/gtkwave-3.3.120-r0.apk   GPL-2.0-or-later   https://gtkwave.sourceforge.net/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/d51345e32966f8c60a49d2ce873798bbeb6e342f/testing/gtkwave
+
+gtk: main/aarch64/harfbuzz-15.1.0-r0.apk   MIT   https://harfbuzz.github.io/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/ca4d252888975e4719c2fb137d54af377062d39c/main/harfbuzz
+
+gtk: main/aarch64/libatk-1.0-2.62.2-r1.apk   LGPL-2.1-or-later   https://www.freedesktop.org/wiki/Accessibility/AT-SPI2/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf324b97b3fd395e11a3c38c701167ff8515b48b/main/at-spi2-core
+
+gtk: main/aarch64/libatk-bridge-2.0-2.62.2-r1.apk   LGPL-2.1-or-later   https://www.freedesktop.org/wiki/Accessibility/AT-SPI2/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf324b97b3fd395e11a3c38c701167ff8515b48b/main/at-spi2-core
+
+gtk: main/aarch64/libblkid-2.42.4-r6.apk   LGPL-2.1-or-later   https://git.kernel.org/cgit/utils/util-linux/util-linux.git
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/386e11548a08aff8e6332a65a7c3ee1231b1a495/main/util-linux
+
+gtk: main/aarch64/libeconf-0.8.8-r0.apk   MIT   https://github.com/openSUSE/libeconf
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/5eca3b0c3affd6256661bd6c5e1ba83e705b4f9a/main/libeconf
+
+gtk: main/aarch64/libepoxy-1.5.10-r1.apk   MIT   https://github.com/anholt/libepoxy
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/84a227baf001b6e0208e3352b294e4d7a40e93de/main/libepoxy
+
+gtk: main/aarch64/libidn2-2.3.8-r0.apk   GPL-2.0-or-later OR LGPL-3.0-or-later   https://www.gnu.org/software/libidn#libidn2
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/8240e09aa2fdd8f9979b2016be082273965aff0c/main/libidn2
+
+gtk: main/aarch64/libmount-2.42.4-r6.apk   LGPL-2.1-or-later   https://git.kernel.org/cgit/utils/util-linux/util-linux.git
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/386e11548a08aff8e6332a65a7c3ee1231b1a495/main/util-linux
+
+gtk: main/aarch64/libpng-1.6.59-r0.apk   Libpng   http://www.libpng.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/a25817f5080047111598530e33f3589ff819d840/main/libpng
+
+gtk: main/aarch64/libtasn1-4.21.0-r1.apk   LGPL-2.1-or-later   https://www.gnu.org/software/gnutls/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/ce2b2212ad9357a821b9e046703090a91899b2ab/main/libtasn1
+
+gtk: main/aarch64/libunistring-1.4.2-r0.apk   GPL-2.0-or-later OR LGPL-3.0-or-later   https://www.gnu.org/software/libunistring/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c/main/libunistring
+
+gtk: main/aarch64/libxcomposite-0.4.7-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/c0827d5370257f42994fa6711c985015efdf9037/main/libxcomposite
+
+gtk: main/aarch64/libxcursor-1.2.3-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/1d6d12ed6f5cc1fc2e382d0bdc6fc90712745e8a/main/libxcursor
+
+gtk: main/aarch64/libxdamage-1.1.7-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/5ef54777a8564f6c7515d1e0b04883cbd11ffa32/main/libxdamage
+
+gtk: main/aarch64/libxfixes-6.0.2-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/9d33b3af389f39ad78c80e3274aaf5adbbdb8150/main/libxfixes
+
+gtk: main/aarch64/libxft-2.3.9-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/9a4062b0f278b43370faa58195206c5ef94e7899/main/libxft
+
+gtk: main/aarch64/libxi-1.8.4-r0.apk   MIT AND X11   https://www.x.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/d1aad58f7070b562ae58f7df80a138e516b80e9b/main/libxi
+
+gtk: main/aarch64/libxinerama-1.1.6-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4b83e9a57e623461c4173c3cf261045b7f225b44/main/libxinerama
+
+gtk: main/aarch64/libxkbcommon-1.13.2-r1.apk   MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation   https://xkbcommon.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/62a943aefa7e21b63184df7d59df94b55936833f/main/libxkbcommon
+
+gtk: main/aarch64/libxml2-2.15.4-r1.apk   MIT   https://gitlab.gnome.org/GNOME/libxml2
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf324b97b3fd395e11a3c38c701167ff8515b48b/main/libxml2
+
+gtk: main/aarch64/libxrandr-1.5.5-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/4a608248a9e09710a60f3d9027f19a14a5971dac/main/libxrandr
+
+gtk: main/aarch64/libxrender-0.9.13-r0.apk   MIT   https://xorg.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/80072b594f69b9189b151e5f5f5b86a1fb66f708/main/libxrender
+
+gtk: main/aarch64/nettle-3.10.2-r0.apk   GPL-2.0-or-later OR LGPL-3.0-or-later   https://www.lysator.liu.se/~nisse/nettle/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf898e6d067c1c0ecc0f5ff39c79fc893399acd8/main/nettle
+
+gtk: main/aarch64/p11-kit-0.26.2-r1.apk   BSD-3-Clause   https://p11-glue.freedesktop.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/ee64d9bdc216cf3813c7d3807aedb83f22e4455b/main/p11-kit
+
+gtk: main/aarch64/pango-1.58.2-r0.apk   LGPL-2.1-or-later   https://www.pango.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/cffccd8e464575ed5dbf71486eac9fe8ea745585/main/pango
+
+gtk: main/aarch64/pixman-0.46.4-r0.apk   MIT   https://gitlab.freedesktop.org/pixman
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/9337ac809a431f004386ea3e279e3d55f770e7d3/main/pixman
+
+gtk: main/aarch64/shared-mime-info-2.4-r8.apk   GPL-2.0-or-later   https://www.freedesktop.org/Software/shared-mime-info
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/62a943aefa7e21b63184df7d59df94b55936833f/main/shared-mime-info
+
+gtk: main/aarch64/wayland-libs-client-1.26.0-r1.apk   MIT   https://wayland.freedesktop.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/62a943aefa7e21b63184df7d59df94b55936833f/main/wayland
+
+gtk: main/aarch64/wayland-libs-cursor-1.26.0-r1.apk   MIT   https://wayland.freedesktop.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/62a943aefa7e21b63184df7d59df94b55936833f/main/wayland
+
+gtk: main/aarch64/wayland-libs-egl-1.26.0-r1.apk   MIT   https://wayland.freedesktop.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/62a943aefa7e21b63184df7d59df94b55936833f/main/wayland
+
+gtk: main/aarch64/xkeyboard-config-2.49-r0.apk   MIT   https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/b42417bc5452295d45815808561d1f2a61eb5064/main/xkeyboard-config
+
+gtk: main/aarch64/libjpeg-turbo-3.1.0-r0.apk   BSD-3-Clause AND IJG AND Zlib   https://libjpeg-turbo.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/a78c772b57d3dd6b70cdfd239493112b396a0485/main/libjpeg-turbo
+
+binutils: main/aarch64/binutils-2.45.1-r1.apk   GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause   https://www.gnu.org/software/binutils/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/673df4f3ce2e71e9bcfbf64939332917a35795fc/main/binutils
+
+binutils: main/aarch64/jansson-2.15.1-r0.apk   MIT   http://www.digip.org/jansson/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/71e8557e8e44bbe04bffec34b6b2693798611f62/main/jansson
+
+binutils: main/aarch64/libgcc-static-16.2.0-r2.apk   GPL-2.0-or-later AND LGPL-2.1-or-later   https://gcc.gnu.org
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/7d42a70b0b61e50aa2e418aee9469b2c32bf177c/main/gcc
+
+binutils: main/aarch64/musl-dev-1.2.5-r14.apk   MIT   https://musl.libc.org/
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/99a107dd68221028f8fc4b3590f61ad045026cd7/main/musl
+
+
+GTK 3 Broadway client (broadway.js) from the above gtk+3.0 package, LGPL-2.1-or-later.
+https://gitlab.gnome.org/GNOME/gtk/-/tree/gtk-3-24/gdk/broadway
+Includes zlib.js (MIT), copyright 2012 imaya, https://github.com/imaya/zlib.js

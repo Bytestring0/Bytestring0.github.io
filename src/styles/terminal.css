@@ -1,0 +1,360 @@
+@font-face {
+  font-family: "Lake Terminal";
+  src: url("../assets/linux/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+.lake-nav [data-terminal-toggle][aria-expanded="true"] .nav-surface {
+  color: var(--accent);
+  background: var(--soft);
+}
+#lake-terminal {
+  --term-font: "Lake Terminal", "MapleMonoNormal-NF-CN-Regular", "Sarasa Mono SC", "Microsoft YaHei UI", monospace;
+  --term-bg: #f3f8fc;
+  --term-bar: #f4f9fdf5;
+  --term-glass: linear-gradient(138deg, #ffffffca, #ecf5fc91 64%, #e0f2f2ad);
+  --term-ink: #1c3044;
+  --term-muted: #46617a;
+  --term-line: #29496b1c;
+  --term-accent: #006861;
+  --term-hover: #52668719;
+  position: fixed;
+  z-index: 60;
+  isolation: isolate;
+  contain: layout paint;
+  left: max(12px, calc(50vw - 460px));
+  top: clamp(80px, 17vh, 185px);
+  width: min(920px, calc(100vw - 24px));
+  height: min(584px, calc(80dvh - 26px));
+  min-width: min(440px, calc(100vw - 24px));
+  min-height: min(260px, 65dvh);
+  max-width: 100vw;
+  max-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--term-bg);
+  color: var(--term-ink);
+  border: none;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 1px #ffffff3a,
+    0 26px 72px #112b4826,
+    0 4px 14px #192e460e;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  resize: both;
+}
+[data-theme="dark"] #lake-terminal {
+  --term-bg: #101c2b;
+  --term-bar: #1b2a3cf5;
+  --term-glass: linear-gradient(140deg, #30445c91, #101c2b96 52%, #152e3e80);
+  --term-ink: #e6eef6;
+  --term-muted: #b2c5d9;
+  --term-accent: #98e3d6;
+  --term-line: #cbe7ff1a;
+  --term-hover: #c4d5ff18;
+  box-shadow:
+    inset 0 1px 1px #ecf8ff0d,
+    0 28px 80px #0209144d,
+    0 4px 16px #0002;
+}
+@supports (backdrop-filter: blur(1px)) {
+  #lake-terminal {
+    background: var(--term-glass);
+    backdrop-filter: blur(26px) saturate(145%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #lake-terminal {
+    backdrop-filter: none;
+    background: var(--term-bg);
+  }
+}
+#lake-terminal header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding: 0 4px 0 6px;
+  gap: 2px;
+  height: 41px;
+  background: color-mix(in srgb, var(--term-muted) 8%, transparent);
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.terminal-spacer {
+  flex: 1 0 12px;
+}
+.terminal-tabs {
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  align-self: end;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.terminal-tab {
+  display: flex;
+  align-items: center;
+  width: 207px;
+  min-width: 148px;
+  height: 36px;
+  border-radius: 9px 9px 0 0;
+  padding: 0 6px 0 10px;
+}
+.terminal-tab:has([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--term-bg) 64%, transparent);
+}
+#lake-terminal header .terminal-tab [data-select-tab] {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-start;
+  font: 13px var(--term-font);
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+#lake-terminal [data-directory] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: ltr;
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+#lake-terminal header [data-close-tab] {
+  width: 25px;
+  height: 25px;
+}
+#lake-terminal header [data-keys] {
+  width: 24px;
+}
+#lake-terminal button {
+  border-radius: 6px;
+  color: var(--term-muted);
+}
+#lake-terminal header button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 32px;
+}
+#lake-terminal button svg {
+  flex: none;
+}
+.terminal-actions {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 12px;
+}
+.terminal-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--term-hover);
+}
+#lake-terminal button:is(:hover, [aria-expanded="true"], [aria-pressed="true"]) {
+  background: var(--term-hover);
+  color: var(--term-ink);
+}
+#lake-terminal [data-poweroff]:hover {
+  color: white;
+  background: #d0495d;
+}
+#lake-terminal .terminal-screens,
+#lake-terminal .terminal-state {
+  grid-area: 2 / 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 5px 9px 14px;
+}
+#lake-terminal .terminal-screen {
+  height: 100%;
+}
+#lake-terminal .terminal-state {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  color: var(--term-muted);
+  z-index: 1;
+}
+.terminal-state.loading::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--term-line);
+  border-top-color: var(--term-accent);
+  border-radius: 50%;
+  animation: terminal-load 0.9s linear infinite;
+}
+@keyframes terminal-load {
+  to {
+    transform: rotate(1turn);
+  }
+}
+#lake-terminal [data-retry] {
+  padding: 6px 12px;
+  color: var(--term-accent);
+}
+#lake-terminal .terminal-desktop {
+  grid-area: 2 / 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#lake-terminal .terminal-desktop iframe {
+  width: 100%;
+  height: 100%;
+  min-width: 810px;
+  min-height: 440px;
+}
+#lake-terminal [inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+#lake-terminal.show-display :is([data-copy], [data-paste], .terminal-touch) {
+  display: none;
+}
+#lake-terminal header [data-display] {
+  width: auto;
+  font-size: 12px;
+  padding-inline: 9px;
+  color: var(--term-accent);
+  background: var(--term-hover);
+}
+#lake-terminal .xterm .xterm-helper-textarea {
+  position: absolute;
+  opacity: 0;
+  resize: none;
+  outline: none;
+}
+#lake-terminal .xterm {
+  height: 100%;
+  background: transparent;
+  font-synthesis: none;
+}
+#lake-terminal .xterm .xterm-viewport {
+  background: transparent;
+}
+#lake-terminal .xterm-rows {
+  font-variant-ligatures: none;
+}
+#lake-terminal .xterm .scrollbar.vertical .slider {
+  border-radius: 6px;
+  transform: scaleX(0.38);
+}
+.terminal-notice,
+.terminal-keys {
+  position: absolute;
+  z-index: 5;
+  background: var(--term-bar);
+  color: var(--term-ink);
+  border-radius: 9px;
+  border: 1px solid var(--term-line);
+  box-shadow: 0 10px 24px #0002;
+  padding: 8px 15px;
+  font-size: 13px;
+}
+.terminal-keys {
+  top: 45px;
+  right: 9px;
+  width: min(322px, 94%);
+  max-height: calc(100% - 55px);
+  overflow: auto;
+  padding: 15px 18px;
+}
+.terminal-keys dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.terminal-keys dd {
+  font: 13px var(--term-font);
+  align-self: center;
+  text-align: right;
+}
+.terminal-keys p {
+  color: var(--term-muted);
+  margin: 12px 0 5px;
+}
+.terminal-keys a {
+  color: var(--term-accent);
+}
+.terminal-notice {
+  bottom: 12px;
+  right: 12px;
+  pointer-events: none;
+}
+.terminal-touch {
+  display: none;
+}
+@media (max-width: 760px), (max-height: 480px) {
+  #lake-terminal {
+    inset: auto 6px calc(6px + var(--keyboard, 0px));
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: min(68dvh, 540px, calc(var(--screen-height, 100dvh) - 12px));
+    resize: none;
+  }
+  #lake-terminal header {
+    gap: 0;
+    padding: 0 4px;
+    cursor: default;
+  }
+  #lake-terminal header button {
+    width: 31px;
+  }
+  .terminal-tab {
+    width: 156px;
+    min-width: 138px;
+    padding-inline: 6px 3px;
+  }
+  #lake-terminal [data-directory][data-short] {
+    font-size: 0;
+  }
+  #lake-terminal [data-directory][data-short]::before {
+    content: attr(data-short);
+    font-size: 12px;
+  }
+  #lake-terminal .terminal-screens {
+    padding: 10px 2px 6px 9px;
+  }
+}
+@media (pointer: coarse) {
+  .terminal-touch {
+    display: flex;
+    padding: 5px 6px max(5px, env(safe-area-inset-bottom));
+    gap: 3px;
+    background: var(--term-bar);
+  }
+  .terminal-touch button {
+    flex: 1;
+    padding: 6px 0;
+    font:
+      14px "Lake Terminal",
+      monospace;
+  }
+  .terminal-notice {
+    bottom: 48px;
+  }
+}
+#lake-terminal.is-maximized {
+  inset: 0 0 auto !important;
+  width: 100vw !important;
+  height: var(--screen-height, 100dvh) !important;
+  border-radius: 0;
+  resize: none;
+}
+@media print {
+  #lake-terminal {
+    display: none !important;
+  }
+}

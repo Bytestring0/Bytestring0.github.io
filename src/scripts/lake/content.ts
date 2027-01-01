@@ -1,5 +1,14 @@
 import { reducedMotion } from "./clock";
+import { runInTerminal } from "./terminal";
+import { runnableFile } from "./runnable";
 type DiagramWindow = Window & { renderMermaidDiagrams?: () => void };
+
+export function codeText(code: Element) {
+	const lines = [...code.querySelectorAll(".ec-line .code")];
+	return lines.length
+		? lines.map((line) => line.textContent || "").join("\n")
+		: code.textContent || "";
+}
 
 export async function enhanceContent(signal: AbortSignal) {
 	const nodes = [
@@ -61,7 +70,11 @@ export async function enhanceContent(signal: AbortSignal) {
 export function initReading(signal: AbortSignal) {
 	const prose = document.querySelector<HTMLElement>("[data-reading-flow]");
 	const article = document.querySelector<HTMLElement>(".reader-panel");
-	if (!prose || !article) return;
+	if (!prose || !article) {
+		if (document.querySelector(".about-content"))
+			void enhanceContent(signal).catch(() => {});
+		return;
+	}
 	const flow = prose,
 		panel = article;
 	const toc = document.querySelector<HTMLDetailsElement>("[data-reader-toc]");
@@ -132,9 +145,6 @@ export function initReading(signal: AbortSignal) {
 			".expressive-code .frame:not([data-reader-tools])",
 		).forEach((frame) => {
 			frame.dataset.readerTools = "true";
-			frame
-				.querySelectorAll(".copy-btn")
-				.forEach((button) => button.remove());
 			const pre = frame.querySelector("pre")!;
 			const wrapped = pre.classList.contains("wrap");
 			frame.classList.toggle("wrap-code", wrapped);
@@ -152,7 +162,29 @@ export function initReading(signal: AbortSignal) {
 			copy.className = "copy-btn";
 			copy.textContent = "复制";
 			copy.setAttribute("aria-label", "复制代码");
-			tools.append(language, wrap, copy);
+			tools.append(language);
+			const source = pre.querySelector("code");
+			const file = runnableFile(
+				frame.dataset.language,
+				frame.dataset.linuxRun,
+			);
+			if (file && source) {
+				const run = document.createElement("button");
+				run.type = "button";
+				run.dataset.readerRun = "";
+				run.textContent = "运行";
+				run.title = `在新的 Linux 终端中运行 ${file.name}，与其他标签共享临时文件`;
+				run.addEventListener(
+					"click",
+					(event) => {
+						if (event.isTrusted)
+							runInTerminal(file, codeText(source));
+					},
+					{ signal },
+				);
+				tools.append(run);
+			}
+			tools.append(wrap, copy);
 			frame.prepend(tools);
 		});
 	}

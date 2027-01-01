@@ -12,6 +12,10 @@ export function pluginLanguageBadge() {
 				const language = codeBlock.language;
 				if (language && renderData.blockAst.properties) {
 					renderData.blockAst.properties["data-language"] = language;
+					if (codeBlock.metaOptions.getBoolean("run") === true) {
+						renderData.blockAst.properties["data-linux-run"] =
+							codeBlock.metaOptions.getString("file") || "";
+					}
 				}
 			},
 		},
